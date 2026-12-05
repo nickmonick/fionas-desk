@@ -120,13 +120,21 @@ Figures from our research (`docs/intel/hughes.md`, `docs/intel/firm.md`). Stop a
 - The Next.js app (Ingest, Output, Connections, voice button).
 - The ElevenLabs agent.
 
-**Artem:** `backend/readers/`.
-- Open Banking JSON (`pack/clients/hughes/bank/`).
-- Format A CSV: reuse `pack/starter/read_bank_a.py`.
-- Sales invoice PDFs (`pack/clients/hughes/sales-invoices/`): extract net, VAT, VAT treatment ("RC 0%" / s55A note), labour vs materials, and CIS line. pdfplumber reads these cleanly.
-- CIS statements (`pack/clients/hughes/cis/`).
-- Cost receipts and bills.
-- Dedupe across accounts and run the balance roll check.
+**Artem:** `backend/readers/`, everything except sales.
+- **Already done by Nick:** `backend/readers/sales.py`. It reads all 30 Hughes invoices into ledger rows. Run `.venv/bin/python backend/readers/sales.py`. From the raw PDFs it gives Box 1 £3,746.00 (homeowners £2,234.00 + C&P £1,512.00) and Box 6 £29,010.
+- **Purchases (critical path for Box 4 £1,768.40 and Box 7 ~£9,367):**
+  - Inputs: receipts and bills in `pack/clients/hughes/receipts/`, the Trademill statements, `van/`.
+  - Match each one to its debit in the Open Banking feed.
+  - Some receipts are phone photos (jpg). Read them by eye if needed and record the source. Use code wherever the text can be extracted.
+  - Leave out Insurance Premium Tax and the hire-purchase capital on the van.
+- **Open Banking JSON** (`pack/clients/hughes/bank/`), into bank rows.
+- **Second account:** `pack/this-week/hughes/bank/Statement_2026-09-01_2026-11-30.csv` is Format A, so reuse `pack/starter/read_bank_a.py`.
+  - Dedupe it against the main feed.
+  - Check the balance roll from £1,840.50.
+- **CIS:**
+  - Read the statements in `pack/clients/hughes/cis/`.
+  - Match each Brixmoor and C&P bank receipt to its invoice. Labour is in the sales rows.
+  - Work out the effective CIS rate per payment and flag 30% against the verified 20%.
 
 **Devin:**
 - An independent VAT calculation in `crosscheck/`, without reading our code. If the two agree to the penny, that is our trust claim.
