@@ -167,6 +167,14 @@ Extends `pack/schema/transaction.schema.json`. One JSON object per line:
 - No real credentials in the repo or in the recording. Use `.env` (gitignored).
 
 ## Setup
+- **Voice agent (ElevenLabs):** `agent_0601m931hw37fd4r7f72z2nhna1k`, created through the API, model gemini-2.5-flash.
+  - Its client tools are `vat_return`, `explain_box`, `list_flags` and `decide`. They run in the browser and call our API on :8787.
+  - Its prompt makes it repeat Fiona's choice back and wait for a yes before it calls decide.
+  - Keys go in `.env` (gitignored). Ask Nick for them; never commit them.
+- Run the API: `.venv/bin/python -m backend.api`
+- Run the MCP server: `.venv/bin/python -m backend.mcp_server` (Claude Code picks it up from `.mcp.json`)
+- Run the app: `cd app && npm run dev`
+
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 python3 pack/starter/check.py
