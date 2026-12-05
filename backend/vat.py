@@ -1,3 +1,4 @@
+import hashlib
 import importlib
 import json
 import pkgutil
@@ -28,7 +29,23 @@ def load_rows():
     sig = signature()
     if _cache.get("sig") != sig:
         _cache.update(sig=sig, rows=_read_all())
+        log_ingest(_cache["rows"], hashlib.sha1(repr(sig).encode()).hexdigest())
     return _cache["rows"]
+
+
+def plural(n, word):
+    return f"{n} {word}{'' if n == 1 else 's'}"
+
+
+def log_ingest(rows, sig_hash):
+    p = DATA / "log.jsonl"
+    if p.exists() and any(json.loads(l).get("sig") == sig_hash for l in p.read_text().splitlines()[-200:]):
+        return
+    n = lambda kind: sum(1 for r in rows if r["kind"] == kind)
+    files = len({r["source"]["file"] for r in rows})
+    parts = [plural(n("sale"), "sale"), plural(n("purchase"), "purchase"), plural(n("bank"), "bank line"), plural(n("cis"), "CIS row"),
+             f"{plural(n('outside_scope'), 'line')} left out of the return"]
+    log(f"Read {plural(files, 'file')}: {', '.join(parts)}; {plural(len(find_flags(rows)), 'flag')} raised", "ingest", sig=sig_hash)
 
 
 def _read_all():
@@ -117,19 +134,60 @@ def save_decision(flag_id, choice, by="Fiona", note=""):
         raise KeyError(flag_id)
     if choice not in {o["id"] for o in flags[flag_id]["options"]}:
         raise ValueError(choice)
+    before = vat_return()["boxes"]
     decisions = [d for d in load_decisions() if d["flag_id"] != flag_id]
     decisions.append({"flag_id": flag_id, "choice": choice, "by": by, "note": note,
                       "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
     DATA.mkdir(exist_ok=True)
     (DATA / "decisions.json").write_text(json.dumps(decisions, indent=2))
-    log(f"{by} chose '{choice}' on {flag_id}", flag_id)
+    text = f"{by} chose '{choice}' on {flag_id}"
+    if flags[flag_id]["kind"] == "vat":
+        after = vat_return()["boxes"]
+        b, a = Decimal(before["5"]["value"]), Decimal(after["5"]["value"])
+        text += f": Box 5 was £{b:,.2f} and is now £{a:,.2f}" if a != b else f": Box 5 stays at £{a:,.2f}"
+    log(text, flag_id)
     return decisions[-1]
 
 
-def log(text, ref=None):
+def boxes_changed(before, after):
+    return {k: {"before": before[k]["value"], "after": after[k]["value"]} for k in after if before[k]["value"] != after[k]["value"]}
+
+
+def log(text, ref=None, **extra):
     DATA.mkdir(exist_ok=True)
     with open(DATA / "log.jsonl", "a") as f:
-        f.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "text": text, "ref": ref}) + "\n")
+        f.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "text": text, "ref": ref, **extra}) + "\n")
+
+
+def reasonableness_note(rows, box5, flags, chosen):
+    paid = [r for r in rows if r["kind"] == "bank" and in_period(r) and "/this-week/" not in r["source"]["file"]
+            and Decimal(r["amount"]) < 0 and re.search(r"HMRC.*VAT", r["description"], re.I)]
+    if not paid:
+        return []
+    last = max(paid, key=lambda r: r["date"])
+    prev = -Decimal(last["amount"])
+    when = datetime.strptime(last["date"], "%Y-%m-%d").strftime("%-d %B %Y")
+    diff = box5 - prev
+    text = f"Box 5 this quarter is £{box5:,.2f}. Last quarter's VAT payment to HMRC was £{prev:,.2f}, taken from the bank on {when}. "
+    text += "The two are the same." if not diff else f"This quarter is £{abs(diff):,.2f} {'lower' if diff < 0 else 'higher'}."
+    for f in flags:
+        if f["kind"] == "vat" and chosen.get(f["id"]) == "credit_note" and diff < 0:
+            text += f" The main reason it is lower is {f['decides']}'s decision to credit and reissue {len(f['invoices'])} invoices under the reverse charge, which takes £{Decimal(f['amount']):,.2f} out of Box 1."
+        elif f["kind"] == "vat" and not chosen.get(f["id"]):
+            text += f" It still includes £{Decimal(f['amount']):,.2f} of VAT that is waiting for {f['decides']}'s decision."
+    return [{"id": "box5-vs-last-quarter", "text": text, "sources": [{"id": last["id"], "amount": str(prev), **last["source"]}]}]
+
+
+def declined(rows):
+    groups = {}
+    for r in rows:
+        if r["kind"] == "outside_scope" and in_period(r):
+            g = groups.setdefault(r["reason"], {"amount": Decimal(0), "count": 0, "sources": []})
+            g["amount"] += Decimal(r["amount"])
+            g["count"] += 1
+            g["sources"].append({"id": r["id"], "amount": r["amount"], **r["source"]})
+    return [{"text": f"Left out {plural(g['count'], 'line')} totalling £{g['amount']:,.2f}: {reason}", "amount": str(g["amount"]),
+             "reason": reason, "count": g["count"], "sources": g["sources"]} for reason, g in groups.items()]
 
 
 def vat_return(rows=None, decisions=None):
@@ -161,12 +219,17 @@ def vat_return(rows=None, decisions=None):
     for b in ("6", "7", "8", "9"):
         boxes[b]["value"] = boxes[b]["value"].to_integral_value(rounding=ROUND_DOWN)
     has_purchases = any(r["kind"] == "purchase" for r in rows)
+    missing = [] if has_purchases else ["purchases: Box 4 and Box 7 have no purchase rows yet"]
+    unsure = {r["source"]["file"]: r.get("reason", "could not be classified") for r in rows if r.get("needs_review") or r["kind"] == "unclassified"}
+    missing += [f"needs a person before the return is complete: {f} ({why})" for f, why in sorted(unsure.items())]
     return {
         "client": CLIENT,
         "period": PERIOD,
         "boxes": {k: {"value": str(v["value"]), "sources": v["sources"]} for k, v in boxes.items()},
-        "complete": has_purchases,
-        "missing": [] if has_purchases else ["purchases: Box 4 and Box 7 have no purchase rows yet"],
+        "complete": not missing,
+        "missing": missing,
+        "notes": reasonableness_note(rows, boxes["5"]["value"], flags, chosen),
+        "declined": declined(rows),
         "flags": [f | {"decision": chosen.get(f["id"])} for f in flags],
     }
 
