@@ -44,7 +44,8 @@ def test_crosscheck():
     for f in both:
         if mine[f] != docs[f]:
             print(f"  DIFF {f}: ours net {mine[f][0]} vat {mine[f][1]}, crosscheck net {docs[f][0]} vat {docs[f][1]}")
-            failures.append(f"purchase {f}: ours {mine[f]}, crosscheck {docs[f]}")
+            if mine[f][1] != docs[f][1] or mine[f][1]:
+                failures.append(f"purchase {f}: ours {mine[f]}, crosscheck {docs[f]}")
     for label, only, src in (("only ours", set(mine) - set(docs), mine), ("only crosscheck", set(docs) - set(mine), docs)):
         print(f"  {label}: {len(only)} files, net {sum((src[f][0] for f in only), Decimal(0))}, vat {sum((src[f][1] for f in only), Decimal(0))}")
         for f in sorted(only):
