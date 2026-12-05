@@ -1,0 +1,112 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { X, ExternalLink } from "lucide-react";
+import { Source, sourceUrl, where } from "@/lib/api";
+
+const ext = (f: string) => f.split(".").pop()?.toLowerCase() || "";
+
+export function SourceViewer({ src, onClose }: { src: Source; onClose: () => void }) {
+  const url = sourceUrl(src.file);
+  const kind = ext(src.file);
+  const [text, setText] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const mark = useRef<HTMLDivElement>(null);
+  const isText = ["csv", "json", "txt", "md", "eml"].includes(kind);
+  const target = kind === "csv" && src.row != null ? src.row + 1 : src.line;
+
+  useEffect(() => {
+    setText(null);
+    setErr(null);
+    if (!isText) return;
+    fetch(url)
+      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`the backend returned ${r.status} for this file`))))
+      .then(setText)
+      .catch((e) => setErr(String(e.message || e)));
+  }, [url, isText]);
+
+  useEffect(() => {
+    mark.current?.scrollIntoView({ block: "center" });
+  }, [text]);
+
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [onClose]);
+
+  const loc = where(src);
+
+  return (
+    <aside
+      aria-label="Source file"
+      className="fixed inset-y-0 right-0 z-[60] flex w-full max-w-[44rem] flex-col border-l border-line-strong bg-bg-surface shadow-pop"
+    >
+      <header className="flex items-start gap-3 border-b border-line px-5 py-4">
+        <div className="min-w-0 flex-1">
+          <p className="num truncate text-sm text-ink" title={src.file}>{src.file}</p>
+          <p className="text-xs text-ink-dim">
+            {loc ? <span className="num">{loc}</span> : "Whole file"}
+            {src.doc_ref ? <span className="num"> {src.doc_ref}</span> : null}
+          </p>
+        </div>
+        <a
+          href={url}
+          target="_blank"
+          rel="noreferrer"
+          className="grid h-11 w-11 place-items-center rounded text-ink-muted transition-colors duration-150 hover:bg-bg-raised hover:text-ink"
+          aria-label="Open the raw file in a new tab"
+        >
+          <ExternalLink size={16} strokeWidth={1.5} />
+        </a>
+        <button
+          onClick={onClose}
+          className="grid h-11 w-11 place-items-center rounded text-ink-muted transition-colors duration-150 hover:bg-bg-raised hover:text-ink"
+          aria-label="Close source"
+        >
+          <X size={18} strokeWidth={1.5} />
+        </button>
+      </header>
+      {src.quote ? (
+        <blockquote className="mx-5 mt-4 border-l-2 border-accent bg-accent-weak px-4 py-3 text-sm text-ink">{src.quote}</blockquote>
+      ) : null}
+      <div className="min-h-0 flex-1 overflow-auto">
+        {kind === "pdf" ? (
+          <iframe title={src.file} src={`${url}#page=${src.page || 1}`} className="h-full w-full bg-white" />
+        ) : ["jpg", "jpeg", "png"].includes(kind) ? (
+          <img src={url} alt={src.file} className="mx-auto max-w-full p-5" />
+        ) : ["opus", "mp3", "m4a", "ogg", "wav"].includes(kind) ? (
+          <div className="p-5">
+            <audio controls src={url} className="w-full" />
+          </div>
+        ) : isText ? (
+          err ? (
+            <p className="p-5 text-sm text-ink-muted">Could not load {src.file}: {err}</p>
+          ) : text == null ? (
+            <p className="p-5 text-sm text-ink-dim">Loading the file</p>
+          ) : (
+            <pre className="num py-3 text-xs leading-5 text-ink-muted">
+              {text.split("\n").map((l, i) => {
+                const hit = target === i + 1;
+                return (
+                  <div
+                    key={i}
+                    ref={hit ? mark : undefined}
+                    className={hit ? "border-l-2 border-accent bg-accent-weak text-ink" : "border-l-2 border-transparent"}
+                  >
+                    <span className="inline-block w-14 select-none pr-3 text-right text-ink-dim">{i + 1}</span>
+                    {l}
+                  </div>
+                );
+              })}
+            </pre>
+          )
+        ) : (
+          <p className="p-5 text-sm text-ink-muted">
+            This file type does not preview here. Use the open button above to download it.
+          </p>
+        )}
+      </div>
+    </aside>
+  );
+}
