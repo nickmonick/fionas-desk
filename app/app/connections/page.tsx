@@ -7,8 +7,8 @@ const TOOLS = ["list_files", "vat_return", "explain_box", "list_flags", "decide"
 
 function Status({ state, text }: { state: "ok" | "bad" | "none"; text: string }) {
   return (
-    <span className="flex items-center gap-2 text-sm text-ink-muted">
-      {state !== "none" && <span aria-hidden className={`h-2 w-2 rounded-full ${state === "ok" ? "bg-ok" : "bg-bad"}`} />}
+    <span className="flex items-baseline gap-2 text-sm text-ink-muted">
+      {state !== "none" && <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${state === "ok" ? "bg-ok" : "bg-bad"}`} />}
       {text}
     </span>
   );
@@ -16,12 +16,12 @@ function Status({ state, text }: { state: "ok" | "bad" | "none"; text: string })
 
 function Row({ name, detail, status }: { name: string; detail: React.ReactNode; status: React.ReactNode }) {
   return (
-    <li className="flex flex-col gap-2 border-b border-line px-6 py-4 last:border-b-0 sm:flex-row sm:items-start sm:gap-6">
+    <li className="flex flex-col gap-2 border-b border-line py-4 last:border-b-0 sm:flex-row sm:items-baseline sm:gap-6">
       <div className="min-w-0 flex-1">
-        <p className="text-ink">{name}</p>
+        <p className="text-base font-medium text-ink">{name}</p>
         <div className="mt-1 text-sm text-ink-muted">{detail}</div>
       </div>
-      <div className="sm:w-48">{status}</div>
+      <div className="sm:w-56">{status}</div>
     </li>
   );
 }
@@ -38,10 +38,10 @@ export default function ConnectionsPage() {
   return (
     <div className="max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-medium text-ink">Connections</h1>
-        <p className="text-sm text-ink-muted">What this desk is wired to right now</p>
+        <h1 className="font-serif text-3xl font-normal text-ink">Connections</h1>
+        <p className="mt-1 text-sm text-ink-muted">What this desk is wired to right now</p>
       </div>
-      <ul className="rounded-md border border-line bg-bg-surface">
+      <ul className="border-y border-line-strong">
         <Row
           name="Backend API"
           detail={<span className="num">{API}</span>}
@@ -60,7 +60,7 @@ export default function ConnectionsPage() {
           detail={
             <span className="flex flex-wrap gap-x-3 gap-y-1">
               {TOOLS.map((t) => (
-                <span key={t} className="num text-ink">{t}</span>
+                <span key={t} className="num text-ink-muted">{t}</span>
               ))}
             </span>
           }

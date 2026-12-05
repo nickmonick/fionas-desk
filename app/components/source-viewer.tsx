@@ -48,14 +48,16 @@ export function SourceViewer({ src, onClose }: { src: Source; onClose: () => voi
   const loc = where(src);
 
   return (
+    <>
+    <div aria-hidden onClick={onClose} className="fixed inset-0 z-[60] bg-[rgba(31,27,22,0.3)]" />
     <aside
       aria-label="Source file"
-      className="fixed inset-y-0 right-0 z-[60] flex w-full max-w-[44rem] flex-col border-l border-line-strong bg-bg-surface shadow-pop"
+      className="fixed inset-y-3 right-3 z-[60] flex w-[calc(100%-1.5rem)] max-w-[44rem] flex-col overflow-hidden rounded-lg border border-line-strong bg-bg-surface"
     >
-      <header className="flex items-start gap-3 border-b border-line px-5 py-4">
+      <header className="flex items-center gap-1 border-b border-line py-3 pl-5 pr-3">
         <div className="min-w-0 flex-1">
           <p className="num truncate text-sm text-ink" title={src.file}>{src.file}</p>
-          <p className="text-xs text-ink-dim">
+          <p className="mt-1 text-xs text-ink-dim">
             {loc ? <span className="num">{loc}</span> : "Whole file"}
             {src.doc_ref ? <span className="num"> {src.doc_ref}</span> : null}
           </p>
@@ -64,21 +66,21 @@ export function SourceViewer({ src, onClose }: { src: Source; onClose: () => voi
           href={url}
           target="_blank"
           rel="noreferrer"
-          className="grid h-11 w-11 place-items-center rounded text-ink-muted transition-colors duration-150 hover:bg-bg-raised hover:text-ink"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded text-ink-muted transition-colors duration-150 hover:bg-bg-raised hover:text-ink"
           aria-label="Open the raw file in a new tab"
         >
           <ExternalLink size={16} strokeWidth={1.5} />
         </a>
         <button
           onClick={onClose}
-          className="grid h-11 w-11 place-items-center rounded text-ink-muted transition-colors duration-150 hover:bg-bg-raised hover:text-ink"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded text-ink-muted transition-colors duration-150 hover:bg-bg-raised hover:text-ink"
           aria-label="Close source"
         >
-          <X size={18} strokeWidth={1.5} />
+          <X size={16} strokeWidth={1.5} />
         </button>
       </header>
       {src.quote ? (
-        <blockquote className="mx-5 mt-4 border-l-2 border-accent bg-accent-weak px-4 py-3 text-sm text-ink">{src.quote}</blockquote>
+        <blockquote className="mx-5 mt-4 rounded-sm border-l-2 border-accent bg-accent-weak px-4 py-3 text-sm text-ink">{src.quote}</blockquote>
       ) : null}
       <div className="min-h-0 flex-1 overflow-auto">
         {kind === "pdf" ? (
@@ -95,7 +97,7 @@ export function SourceViewer({ src, onClose }: { src: Source; onClose: () => voi
           ) : text == null ? (
             <p className="p-5 text-sm text-ink-dim">Loading the file</p>
           ) : (
-            <pre className="num py-3 text-xs leading-5 text-ink-muted">
+            <pre className="num w-max min-w-full bg-bg-surface py-3 text-sm leading-6 text-ink-muted">
               {rows.map((l, i) => {
                 const hit = targets.has(i + 1);
                 return (
@@ -104,7 +106,7 @@ export function SourceViewer({ src, onClose }: { src: Source; onClose: () => voi
                     ref={hit && !targets.has(i) ? mark : undefined}
                     className={hit ? "border-l-2 border-accent bg-accent-weak text-ink" : "border-l-2 border-transparent"}
                   >
-                    <span className="inline-block w-14 select-none pr-3 text-right text-ink-dim">{i + 1}</span>
+                    <span className="inline-block w-14 select-none pr-4 text-right text-ink-dim">{i + 1}</span>
                     {l}
                   </div>
                 );
@@ -113,10 +115,11 @@ export function SourceViewer({ src, onClose }: { src: Source; onClose: () => voi
           )
         ) : (
           <p className="p-5 text-sm text-ink-muted">
-            This file type does not preview here. Use the open button above to download it.
+            This file type does not preview here. Use the open button above to download it
           </p>
         )}
       </div>
     </aside>
+    </>
   );
 }

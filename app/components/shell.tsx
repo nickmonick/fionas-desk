@@ -21,7 +21,7 @@ const clientTools = {
 };
 
 const PILL_ITEM =
-  "flex h-14 min-w-[5.5rem] flex-col items-center justify-center gap-0.5 rounded-[0.625rem] px-4 text-sm transition-colors duration-200";
+  "flex h-14 min-w-[5.5rem] flex-col items-center justify-center gap-0.5 rounded-lg px-4 text-sm transition-colors duration-200";
 
 function Inner({ children }: { children: ReactNode }) {
   const path = usePathname() ?? "";
@@ -115,7 +115,7 @@ function Inner({ children }: { children: ReactNode }) {
     <DeskContext.Provider value={{ openSource: setSrc }}>
       <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
         <div className="relative mx-auto flex h-16 max-w-7xl items-center gap-4 px-6">
-          <Link href="/output" className="flex h-11 items-center gap-2 text-lg font-medium tracking-tight text-ink">
+          <Link href="/output" className="flex h-11 items-center gap-2 font-serif text-2xl text-ink">
             <FileSpreadsheet size={18} strokeWidth={1.5} className="text-ink-muted" />
             Fiona&apos;s Desk
           </Link>
@@ -180,7 +180,7 @@ function Inner({ children }: { children: ReactNode }) {
               </>
             ) : lines.length === 0 ? (
               <p className="text-ink-muted">
-                {live ? "Listening. Ask about a box or a flag." : "Press the white button to talk, or type in Ask."}
+                {live ? "Listening. Ask about a box or a flag." : "Press the round button to talk, or type in Ask."}
               </p>
             ) : (
               lines.map((l, i) =>
@@ -201,14 +201,14 @@ function Inner({ children }: { children: ReactNode }) {
 
       <nav
         aria-label="Main"
-        className="fixed bottom-3 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-[0.875rem] border border-white/10 bg-bg-surface/80 p-1 shadow-pop backdrop-blur-xl"
+        className="fixed bottom-3 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-2xl border border-line-strong bg-bg-surface p-1 shadow-pop"
       >
         {navLink("/ingest", "Ingest", FolderInput)}
         <button
           onClick={toggleVoice}
           aria-label={live ? "End the voice conversation" : "Talk to the agent"}
           aria-pressed={live}
-          className="mx-2 grid h-16 w-16 place-items-center rounded-full bg-ink text-bg transition-[transform,background-color] duration-150 hover:bg-white active:scale-95"
+          className="mx-2 grid h-16 w-16 place-items-center rounded-full bg-ink text-bg transition-[transform,background-color] duration-150 hover:bg-black active:scale-95"
         >
           {live || connecting ? <Square size={20} strokeWidth={1.5} fill="currentColor" /> : <Mic size={22} strokeWidth={1.5} />}
         </button>

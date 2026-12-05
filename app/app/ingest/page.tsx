@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FileText, FileJson, Sheet, Image as ImageIcon, Mic, Mail, File, Check, X } from "lucide-react";
+import { FileText, FileJson, Sheet, Image as ImageIcon, Mic, Mail, File } from "lucide-react";
 import { API, FileRow, get, money } from "@/lib/api";
 import { useDesk } from "@/components/shell";
+import { Tick } from "@/components/tick";
 
 const ICON: Record<string, typeof File> = {
   pdf: FileText,
@@ -47,8 +48,8 @@ export default function IngestPage() {
   return (
     <div className="space-y-10">
       <div>
-        <h1 className="text-2xl font-medium text-ink">Ingest</h1>
-        <p className="text-sm text-ink-muted">
+        <h1 className="font-serif text-3xl font-normal text-ink">Ingest</h1>
+        <p className="mt-1 text-sm text-ink-muted">
           {files.length} files in the watched folders, {read.length} read into the ledger,{" "}
           <span className="num">{read.reduce((a, f) => a + f.rows_read, 0)}</span> rows
         </p>
@@ -56,14 +57,14 @@ export default function IngestPage() {
       {groups.map((g) => (
         <section key={g.key} aria-labelledby={`${g.key}-h`}>
           <div className="mb-3 flex items-baseline gap-3">
-            <h2 id={`${g.key}-h`} className="text-xl font-medium text-ink">{g.title}</h2>
+            <h2 id={`${g.key}-h`} className="text-lg font-medium text-ink">{g.title}</h2>
             {g.rows[0] && <span className="num text-xs text-ink-dim">{root(g.rows[0].file)}</span>}
           </div>
           {g.rows.length === 0 ? (
-            <p className="text-sm text-ink-muted">No files here yet. New files dropped into the folder show up on reload.</p>
+            <p className="text-sm text-ink-muted">Nothing here yet. Files dropped into the folder show up on reload.</p>
           ) : (
-            <ul className={`rounded-md border border-line bg-bg-surface ${g.key === "this-week" ? "border-l-2 border-l-accent" : ""}`}>
-              <li className="flex items-center gap-4 border-b border-line px-6 py-2 text-xs text-ink-dim">
+            <ul className="overflow-hidden rounded-md border border-line bg-bg-surface">
+              <li className="flex h-9 items-center gap-4 border-b border-line px-6 text-xs text-ink-dim">
                 <span className="w-4" />
                 <span className="flex-1">File</span>
                 <span className="w-40">Type</span>
@@ -75,17 +76,20 @@ export default function IngestPage() {
                 const Icon = ICON[ext] || File;
                 const c = f.checks;
                 const dup = c?.duplicate_of ? [c.duplicate_of].flat() : [];
+                const rel = f.file.replace(root(f.file) + "/", "");
+                const cut = rel.lastIndexOf("/") + 1;
                 return (
                   <li key={f.file} className="border-b border-line last:border-b-0">
                     <button
                       onClick={() => openSource({ file: f.file })}
-                      className="block min-h-11 w-full px-6 py-2 text-left text-sm transition-colors duration-150 hover:bg-bg-raised"
+                      className="block w-full px-6 text-left text-sm transition-colors duration-150 hover:bg-bg-raised"
                     >
-                      <span className="flex items-center gap-4">
+                      <span className="flex h-11 items-center gap-4">
                       <Icon size={16} strokeWidth={1.5} className="shrink-0 text-ink-dim" />
-                      <span className="num min-w-0 flex-1 truncate text-ink" title={f.file}>
-                        {f.file.replace(root(f.file) + "/", "")}
-                        {g.key === "this-week" && <span className="ml-3 font-sans text-xs text-accent">New</span>}
+                      <span className="num flex min-w-0 flex-1 items-baseline" title={f.file}>
+                        {cut > 0 && <span className="max-w-40 shrink-[2] truncate text-ink-dim">{rel.slice(0, cut)}</span>}
+                        <span className="min-w-0 truncate text-ink">{rel.slice(cut)}</span>
+                        {g.key === "this-week" && <span className="ml-3 shrink-0 font-sans text-xs text-accent">New</span>}
                       </span>
                       <span className="w-40 text-ink-muted">{f.kind}</span>
                       <span className={`num w-36 text-right ${f.rows_read ? "text-ink" : "text-ink-dim"}`}>
@@ -94,7 +98,7 @@ export default function IngestPage() {
                       <span className="num w-20 text-right text-ink-dim">{size(f.bytes)}</span>
                       </span>
                       {c && (
-                        <span className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 pl-8 text-xs text-ink-muted">
+                        <span className="flex flex-wrap items-center gap-x-4 gap-y-1 pb-3 pl-8 text-xs text-ink-muted">
                           <span>{c.format}</span>
                           {c.account && <span className="num">{c.account}</span>}
                           <span>
@@ -117,16 +121,15 @@ export default function IngestPage() {
                               closing <span className="num">{money(c.closing_balance)}</span>
                             </span>
                           )}
-                          {c.balance_rolls != null && (
-                            <span className="flex items-center gap-1 text-ink">
-                              {c.balance_rolls ? (
-                                <Check size={14} strokeWidth={2} className="text-ok" aria-hidden />
-                              ) : (
-                                <X size={14} strokeWidth={2} className="text-bad" aria-hidden />
-                              )}
-                              {c.balance_rolls ? "balance rolls line by line" : "balance does not roll"}
-                            </span>
-                          )}
+                          {c.balance_rolls != null &&
+                            (c.balance_rolls ? (
+                              <span className="flex items-center gap-1 text-ink">
+                                <Tick label="Balance checked line by line" />
+                                balance rolls line by line
+                              </span>
+                            ) : (
+                              <span className="text-bad">balance does not roll</span>
+                            ))}
                         </span>
                       )}
                     </button>

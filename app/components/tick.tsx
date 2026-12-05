@@ -5,7 +5,7 @@ export function Tick({ className = "", label = "Checked against source and decid
       <path
         d="M2.2 8.6c1.1.7 2.3 2 3.3 3.9.2.4.6.4.8 0C8.6 7.5 12.4 3.6 17.6 1.6"
         fill="none"
-        stroke="#22C55E"
+        stroke="#16803C"
         strokeWidth={1.9}
         strokeLinecap="round"
         strokeLinejoin="round"

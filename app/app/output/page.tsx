@@ -107,55 +107,94 @@ export default function OutputPage() {
   const flags = [...ret.flags].sort((a, b) => ORDER.indexOf(a.kind || "vat") - ORDER.indexOf(b.kind || "vat"));
   const waitingVat = flags.filter((f) => (f.kind || "vat") === "vat" && !choiceOf(f)).length;
 
+  const row = (on: boolean) =>
+    `w-full border-l-2 pl-[22px] pr-6 text-left transition-colors duration-150 hover:bg-bg-raised ${
+      on ? "border-accent bg-bg-raised" : "border-transparent"
+    }`;
+  const square = "num flex h-6 w-6 shrink-0 items-center justify-center rounded-sm border border-line-strong text-xs text-ink-muted";
+
   return (
     <div className="space-y-12">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <section aria-labelledby="return-h" className="space-y-6">
-          <div className="flex items-end gap-4">
-            <div className="flex-1">
-              <h1 id="return-h" className="text-2xl font-medium text-ink">VAT return</h1>
-              <p className="text-sm text-ink-muted">
-                <span className="num">{ret.client}</span>, {fmtDate(ret.period[0])} to {fmtDate(ret.period[1])}
-              </p>
-            </div>
+          <div className="flex min-h-10 items-end justify-between gap-4">
+            <h1 id="return-h" className="font-serif text-3xl font-normal text-ink">VAT return</h1>
             <a
               href={`${API}/api/workpaper.xlsx`}
-              className="flex h-11 items-center gap-2 rounded-md border border-line-strong px-4 text-sm text-ink transition-colors duration-150 hover:bg-bg-raised"
+              className="flex h-10 shrink-0 items-center gap-2 rounded-md bg-ink px-4 text-sm font-medium text-bg-surface transition-colors duration-150 hover:bg-ink/90"
             >
-              <Download size={16} strokeWidth={1.5} className="text-ink-muted" />
+              <Download size={16} strokeWidth={1.5} />
               Download working paper
             </a>
           </div>
 
-          <div className="rounded-md border border-line bg-bg-surface">
-            <button
-              onClick={() => setBox(box === "5" ? null : "5")}
-              aria-pressed={box === "5"}
-              className={`block w-full border-b border-line px-6 py-6 text-left transition-colors duration-150 hover:bg-bg-raised ${box === "5" ? "bg-bg-raised" : ""}`}
-            >
-              <span className="flex items-center gap-2 text-base text-ink-muted">
+          <div className="overflow-hidden rounded-lg border border-line bg-bg-surface">
+            <p className="flex h-10 items-center justify-between gap-4 border-b border-line px-6 text-xs text-ink-dim">
+              <span className="num truncate text-ink-muted">{ret.client}</span>
+              <span className="num shrink-0">
+                {fmtDate(ret.period[0])} to {fmtDate(ret.period[1])}
+              </span>
+            </p>
+            <button onClick={() => setBox(box === "5" ? null : "5")} aria-pressed={box === "5"} className={`block py-6 ${row(box === "5")}`}>
+              <span className="flex items-center gap-3 text-base text-ink-muted">
+                <span className={square}>5</span>
                 {LABELS["5"]}
-                <span className="num text-xs text-ink-dim">Box 5</span>
                 {signed && <Tick label="Return complete and every flag decided by a person" />}
               </span>
-              <span className="num mt-1 block text-[3.25rem] leading-[1.1] text-accent">{money(box5)}</span>
+              <span className="mt-3 block text-right font-serif text-[3.75rem] leading-[4rem] tabular-nums lining-nums text-ink">
+                {money(box5)}
+              </span>
             </button>
             <ul>
               {["1", "2", "3", "4", "6", "7", "8", "9"].map((n) => (
-                <li key={n} className="border-b border-line last:border-b-0">
+                <li key={n} className="border-t border-line">
                   <button
                     onClick={() => setBox(box === n ? null : n)}
                     aria-pressed={box === n}
-                    className={`flex min-h-11 w-full items-center gap-4 px-6 py-2 text-left transition-colors duration-150 hover:bg-bg-raised ${box === n ? "bg-bg-raised" : ""}`}
+                    className={`flex min-h-11 items-center gap-3 py-2 ${row(box === n)}`}
                   >
-                    <span className="num w-12 shrink-0 text-xs text-ink-dim">Box {n}</span>
-                    <span className="flex-1 text-ink-muted">{LABELS[n]}</span>
-                    <span className="num text-lg text-ink">{boxMoney(n, ret.boxes[n].value)}</span>
+                    <span className={square}>{n}</span>
+                    <span className="flex-1 text-ink">{LABELS[n]}</span>
+                    <span className="num text-base text-ink">{boxMoney(n, ret.boxes[n].value)}</span>
                   </button>
                 </li>
               ))}
             </ul>
           </div>
+
+          {box && sel && (
+            <section aria-label={`Sources for box ${box}`} className="overflow-hidden rounded-lg border border-line bg-bg-surface">
+              <header className="flex h-10 items-center gap-3 border-b border-line px-6">
+                <span className={square}>{box}</span>
+                <p className="flex-1 truncate text-sm text-ink">{LABELS[box]}</p>
+                <p className="text-xs text-ink-dim">
+                  <span className="num">{sel.sources.length}</span> {sel.sources.length === 1 ? "row" : "rows"}
+                </p>
+              </header>
+              {sel.sources.length === 0 ? (
+                <p className="px-6 py-4 text-sm text-ink-muted">{DERIVED[box] || "No ledger rows feed this box yet"}</p>
+              ) : (
+                <ul className="max-h-96 overflow-auto">
+                  {sel.sources.map((s, i) => (
+                    <li key={(s.id || s.file) + i} className="border-t border-line first:border-t-0">
+                      <button
+                        onClick={() => openSource(s)}
+                        className="flex min-h-9 w-full items-center gap-4 px-6 py-2 text-left text-xs transition-colors duration-150 hover:bg-bg-raised"
+                      >
+                        <span className="num w-40 shrink-0 truncate text-ink-muted">{s.id}</span>
+                        <span className="num min-w-0 flex-1 truncate text-ink-dim">
+                          {baseName(s.file)} {where(s)}
+                        </span>
+                        <span className="num w-28 shrink-0 text-right text-sm text-ink">
+                          {s.amount != null && boxMoney(box, s.amount)}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          )}
 
           {!ret.complete && (
             <div className="border-l-2 border-warn pl-4">
@@ -169,7 +208,7 @@ export default function OutputPage() {
           )}
 
           {!!ret.notes?.length && (
-            <ul className="space-y-3">
+            <ul className="space-y-4">
               {ret.notes.map((n) => (
                 <li key={n.id} className="border-l-2 border-line-strong pl-4">
                   <p className="text-sm text-ink-muted">{n.text}</p>
@@ -180,11 +219,11 @@ export default function OutputPage() {
           )}
 
           {!!ret.declined?.length && (
-            <section aria-labelledby="declined-h" className="rounded-md border border-line">
-              <h2 id="declined-h" className="border-b border-line px-6 py-3 text-ink">Left out of the return, and why</h2>
-              <ul>
+            <section aria-labelledby="declined-h">
+              <h2 id="declined-h" className="pb-2 text-sm font-medium text-ink">Left out of the return, and why</h2>
+              <ul className="border-b border-line">
                 {ret.declined.map((d, i) => (
-                  <li key={i} className="border-b border-line px-6 py-3 last:border-b-0">
+                  <li key={i} className="border-t border-line py-3">
                     <div className="flex items-baseline gap-4">
                       <p className="flex-1 text-sm text-ink">
                         {d.text}
@@ -194,56 +233,21 @@ export default function OutputPage() {
                           </span>
                         )}
                       </p>
-                      {d.amount != null && <span className="num text-ink">{money(d.amount)}</span>}
+                      <span className="num w-28 shrink-0 text-right text-sm text-ink">{d.amount != null && money(d.amount)}</span>
                     </div>
-                    {!d.text.includes(d.reason) && <p className="text-sm text-ink-muted">{d.reason}</p>}
+                    {!d.text.includes(d.reason) && <p className="pr-32 text-sm text-ink-muted">{d.reason}</p>}
                     <SourceLinks sources={d.sources} />
                   </li>
                 ))}
               </ul>
             </section>
           )}
-
-          {box && sel && (
-            <section aria-label={`Sources for box ${box}`} className="rounded-md border border-line">
-              <header className="flex items-baseline gap-3 border-b border-line px-6 py-3">
-                <p className="flex-1 text-ink">
-                  {LABELS[box]} <span className="num text-xs text-ink-dim">Box {box}</span>
-                </p>
-                <p className="text-xs text-ink-dim">
-                  {sel.sources.length} {sel.sources.length === 1 ? "row" : "rows"}
-                </p>
-              </header>
-              {sel.sources.length === 0 ? (
-                <p className="px-6 py-4 text-sm text-ink-muted">
-                  {DERIVED[box] || "No ledger rows feed this box yet."}
-                </p>
-              ) : (
-                <ul className="max-h-96 overflow-auto">
-                  {sel.sources.map((s, i) => (
-                    <li key={(s.id || s.file) + i}>
-                      <button
-                        onClick={() => openSource(s)}
-                        className="flex min-h-11 w-full items-center gap-4 px-6 py-2 text-left text-sm transition-colors duration-150 hover:bg-bg-raised"
-                      >
-                        <span className="num w-40 shrink-0 truncate text-ink-muted">{s.id}</span>
-                        <span className="num min-w-0 flex-1 truncate text-ink-dim">
-                          {baseName(s.file)} {where(s)}
-                        </span>
-                        {s.amount != null && <span className="num text-ink">{boxMoney(box, s.amount)}</span>}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
-          )}
         </section>
 
         <section aria-labelledby="queue-h" className="space-y-6">
-          <div>
-            <h2 id="queue-h" className="text-2xl font-medium text-ink">Review queue</h2>
-            <p className="text-sm text-ink-muted">
+          <div className="flex min-h-10 flex-wrap items-end justify-between gap-x-4">
+            <h2 id="queue-h" className="text-xl font-medium text-ink">Review queue</h2>
+            <p className="text-xs text-ink-dim">
               {ret.flags.length === 0
                 ? "Nothing needs a decision"
                 : `${ret.flags.filter((f) => !choiceOf(f)).length} of ${ret.flags.length} waiting for a decision. ${
@@ -254,19 +258,19 @@ export default function OutputPage() {
           {flags.map((f) => (
             <FlagCard key={f.id} flag={f} saved={[...log].reverse().find((l) => l.ref === f.id)} onError={setError} />
           ))}
-          {error && <p className="text-sm text-ink-muted">{error}</p>}
+          {error && <p className="border-l-2 border-bad pl-4 text-sm text-ink-muted">{error}</p>}
         </section>
       </div>
 
       <section aria-labelledby="log-h">
-        <h2 id="log-h" className="mb-3 text-xl font-medium text-ink">Decision log</h2>
+        <h2 id="log-h" className="pb-2 text-xl font-medium text-ink">Decision log</h2>
         {log.length === 0 ? (
           <p className="text-sm text-ink-muted">No entries yet. Decisions made in the review queue or by voice are written here.</p>
         ) : (
-          <ol className="rounded-md border border-line">
+          <ol className="border-b border-line">
             {[...log].reverse().map((l, i) => (
-              <li key={i} className="flex gap-4 border-b border-line px-6 py-2 text-sm last:border-b-0">
-                <span className="num w-32 shrink-0 text-ink-dim">{fmtTime(l.at)}</span>
+              <li key={i} className="flex min-h-9 items-baseline gap-4 border-t border-line py-2 text-sm">
+                <span className="num w-32 shrink-0 text-xs text-ink-dim">{fmtTime(l.at)}</span>
                 <span className="flex-1 text-ink-muted">{l.text}</span>
                 {l.ref && <span className="num truncate text-xs text-ink-dim">{l.ref}</span>}
               </li>
@@ -286,7 +290,7 @@ function SourceLinks({ sources }: { sources?: Source[] }) {
   return (
     <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs">
       {shown.map((s, i) => (
-        <button key={i} onClick={() => openSource(s)} className="num text-ink-dim underline-offset-2 hover:text-ink hover:underline">
+        <button key={i} onClick={() => openSource(s)} className="num text-ink-dim underline-offset-2 hover:text-accent hover:underline">
           {baseName(s.file)} {where(s)}
         </button>
       ))}
@@ -322,16 +326,16 @@ function FlagCard({ flag, saved, onError }: { flag: Flag; saved?: LogRow; onErro
   };
 
   return (
-    <article className={`rounded-md border bg-bg-surface ${isVat ? "border-line-strong" : "border-line"}`}>
-      <p className="flex flex-wrap items-baseline gap-x-3 border-b border-line px-6 py-2 text-xs">
-        <span className={isVat ? "text-accent" : "text-ink"}>{kind.label}</span>
-        <span className="text-ink-dim">{kind.moves}</span>
-        <span className="ml-auto text-ink-muted">{flag.decides} decides</span>
+    <article className="overflow-hidden rounded-lg border border-line bg-bg-surface">
+      <p className="flex min-h-10 flex-wrap items-center gap-x-3 border-b border-line px-6 py-2 text-xs text-ink-dim">
+        <span className="text-ink-muted">{kind.label}</span>
+        <span>{kind.moves}</span>
+        <span className="ml-auto">{flag.decides} decides</span>
       </p>
-      <div className="space-y-4 px-6 py-5">
+      <div className="space-y-4 px-6 py-6">
         <div className="flex items-start gap-4">
           <h3 className="flex-1 text-lg text-ink">{flag.title_plain}</h3>
-          <span className="text-right">
+          <span className="shrink-0 text-right">
             <span className="num block text-xl text-ink">{money(flag.amount)}</span>
             <span className="block text-xs text-ink-dim">{kind.amount}</span>
           </span>
@@ -341,7 +345,7 @@ function FlagCard({ flag, saved, onError }: { flag: Flag; saved?: LogRow; onErro
           <p className="num mt-1 text-xs text-ink-dim">{flag.rule_ref}</p>
         </div>
         {v && (
-          <p className="border-l-2 border-warn pl-3 text-sm text-ink-muted">
+          <p className="border-l-2 border-warn pl-4 text-sm text-ink-muted">
             Verification number on the statement <span className="num text-ink">{v.on_statement}</span>, on the agreement{" "}
             <span className="num text-ink">{v.on_agreement}</span>. {v.matches ? "They match" : "They do not match"}
           </p>
@@ -355,26 +359,26 @@ function FlagCard({ flag, saved, onError }: { flag: Flag; saved?: LogRow; onErro
           <div className="overflow-x-auto">
             <table className="w-full text-right text-xs">
               <thead className="text-ink-dim">
-                <tr>
-                  <th className="py-1 text-left font-normal">Invoice</th>
-                  <th className="py-1 font-normal">Labour</th>
-                  <th className="py-1 font-normal">Received</th>
-                  <th className="py-1 font-normal">CIS taken</th>
-                  <th className="py-1 font-normal">Rate</th>
-                  <th className="py-1 font-normal">Over</th>
+                <tr className="h-9">
+                  <th className="text-left font-normal">Invoice</th>
+                  <th className="pl-3 font-normal">Labour</th>
+                  <th className="pl-3 font-normal">Received</th>
+                  <th className="pl-3 font-normal">CIS taken</th>
+                  <th className="pl-3 font-normal">Rate</th>
+                  <th className="pl-3 font-normal">Over</th>
                 </tr>
               </thead>
               <tbody className="num">
                 {flag.payments.map((p) => {
                   const over = Number(p.over_deducted) > 0;
                   return (
-                    <tr key={p.doc_ref} className={`border-t border-line ${over ? "text-ink" : "text-ink-dim"}`}>
-                      <td className="py-1 text-left">{p.doc_ref}</td>
-                      <td className="py-1">{money(p.labour)}</td>
-                      <td className="py-1">{money(p.received)}</td>
-                      <td className="py-1">{money(p.cis_deducted)}</td>
-                      <td className="py-1">{pct.format(Number(p.rate_on_labour))}</td>
-                      <td className="py-1">{money(p.over_deducted)}</td>
+                    <tr key={p.doc_ref} className={`h-9 border-t border-line ${over ? "text-ink" : "text-ink-dim"}`}>
+                      <td className="text-left">{p.doc_ref}</td>
+                      <td className="pl-3">{money(p.labour)}</td>
+                      <td className="pl-3">{money(p.received)}</td>
+                      <td className="pl-3">{money(p.cis_deducted)}</td>
+                      <td className="pl-3">{pct.format(Number(p.rate_on_labour))}</td>
+                      <td className="pl-3">{money(p.over_deducted)}</td>
                     </tr>
                   );
                 })}
@@ -386,28 +390,28 @@ function FlagCard({ flag, saved, onError }: { flag: Flag; saved?: LogRow; onErro
           <table className="w-full text-xs">
             <tbody>
               {flag.items.map((it) => (
-                <tr key={it.label} className="border-t border-line first:border-t-0">
-                  <td className="num py-1 text-ink">{it.label}</td>
-                  <td className="py-1 text-right text-ink-dim">
+                <tr key={it.label} className="h-9 border-t border-line">
+                  <td className="num text-ink">{it.label}</td>
+                  <td className="pl-3 text-right text-ink-dim">
                     <span className="num">{it.count}</span> {it.count === 1 ? "line" : "lines"}
                   </td>
-                  <td className="num py-1 text-right text-ink">{money(it.total)}</td>
+                  <td className="num w-28 text-right text-ink">{money(it.total)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         )}
         <div>
-          <p className="mb-1 text-xs text-ink-dim">
-            Evidence, <span className="num">{flag.evidence.length}</span> {flag.evidence.length === 1 ? "source" : "sources"}. Click one to
+          <p className="pb-2 text-xs text-ink-dim">
+            Evidence, <span className="num">{flag.evidence.length}</span> {flag.evidence.length === 1 ? "source" : "sources"}. Select one to
             open the original
           </p>
-          <ul>
+          <ul className="border-b border-line">
             {evidence.map((e, i) => (
-              <li key={i}>
+              <li key={i} className="border-t border-line">
                 <button
                   onClick={() => openSource(e)}
-                  className="flex min-h-9 w-full items-center gap-3 rounded px-2 py-1 text-left text-sm transition-colors duration-150 hover:bg-bg-raised"
+                  className="flex min-h-9 w-full items-center gap-3 py-2 text-left text-sm transition-colors duration-150 hover:bg-bg-raised"
                 >
                   {e.quote ? (
                     <span className="min-w-0 flex-1">
@@ -421,7 +425,7 @@ function FlagCard({ flag, saved, onError }: { flag: Flag; saved?: LogRow; onErro
                     <span className="min-w-0 flex-1">
                       <span className="flex items-baseline gap-3">
                         <span className="num min-w-0 flex-1 truncate text-ink">{e.doc_ref || e.description || baseName(e.file)}</span>
-                        <span className="num shrink-0 text-xs text-ink-muted">{facts(e).join(" · ")}</span>
+                        <span className="num shrink-0 text-right text-xs text-ink-muted">{facts(e).join(" · ")}</span>
                       </span>
                       <span className="num block truncate text-xs text-ink-dim">
                         {[e.date, baseName(e.file), where(e)].filter(Boolean).join(" · ")}
@@ -436,16 +440,16 @@ function FlagCard({ flag, saved, onError }: { flag: Flag; saved?: LogRow; onErro
             <button
               onClick={() => setAll(!all)}
               aria-expanded={all}
-              className="mt-1 min-h-9 px-2 text-xs text-ink-muted underline underline-offset-2 hover:text-ink"
+              className="min-h-9 text-xs text-ink-muted underline underline-offset-2 hover:text-ink"
             >
               {all ? "Show fewer" : `Show all ${flag.evidence.length}`}
             </button>
           )}
         </div>
       </div>
-      <div className="space-y-3 border-t border-line px-6 py-5">
+      <div className="space-y-3 border-t border-line px-6 py-6">
         <p className="text-sm text-ink">{flag.question}</p>
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid auto-rows-fr gap-2 sm:grid-cols-2">
           {flag.options.map((o) => {
             const on = chosen === o.id;
             return (
@@ -454,13 +458,13 @@ function FlagCard({ flag, saved, onError }: { flag: Flag; saved?: LogRow; onErro
                 onClick={() => pick(o.id)}
                 disabled={busy !== null}
                 aria-pressed={on}
-                className={`min-h-11 rounded-md border px-4 py-3 text-left transition-colors duration-150 disabled:opacity-60 ${
+                className={`flex min-h-11 flex-col justify-start rounded-md border px-4 py-3 text-left transition-colors duration-150 disabled:opacity-60 ${
                   on ? "border-accent bg-accent-weak" : "border-line-strong hover:bg-bg-raised"
                 }`}
               >
-                <span className="flex items-center gap-2 text-sm text-ink">
+                <span className="flex w-full items-center justify-between gap-2 text-sm font-medium text-ink">
                   {o.label}
-                  {on && <Tick />}
+                  {on && <Tick className="shrink-0" />}
                 </span>
                 <span className="mt-1 block text-xs text-ink-muted">{busy === o.id ? "Saving" : o.effect}</span>
               </button>
@@ -471,7 +475,7 @@ function FlagCard({ flag, saved, onError }: { flag: Flag; saved?: LogRow; onErro
           <p className="flex items-center gap-2 text-xs text-ink-muted">
             <Tick />
             Decision saved{isVat ? "" : ". The return is unchanged"}
-            {saved && <span className="num">{fmtTime(saved.at)}</span>}
+            {saved && <span className="num text-ink-dim">{fmtTime(saved.at)}</span>}
           </p>
         )}
       </div>

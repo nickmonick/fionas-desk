@@ -5,16 +5,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: { DEFAULT: "#050505", surface: "#0A0A0A", raised: "#181818" },
-        line: { DEFAULT: "#1C1C1C", strong: "#2C2C2C" },
-        ink: { DEFAULT: "#ECEBE7", muted: "#B9B8B2", dim: "#7A7A75" },
-        accent: { DEFAULT: "#1BA6CD", weak: "#092229" },
-        ok: "#22C55E",
-        warn: "#F59E0B",
-        bad: "#BA1616",
+        bg: { DEFAULT: "#F7F4EE", surface: "#FDFBF7", raised: "#EFE9DF" },
+        line: { DEFAULT: "#E4DED3", strong: "#CFC7B9" },
+        ink: { DEFAULT: "#1F1B16", muted: "#5E554A", dim: "#7B7266" },
+        accent: { DEFAULT: "#1D3F8F", weak: "#E3E8F4" },
+        ok: "#16803C",
+        warn: "#B45309",
+        bad: "#B91C1C",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "ui-serif", "Georgia", "serif"],
         mono: ["var(--font-geist-mono)", "ui-monospace", "Menlo", "monospace"],
       },
       fontSize: {
@@ -27,8 +28,8 @@ const config: Config = {
         "2xl": ["1.25rem", { lineHeight: "1.75rem" }],
         "3xl": ["1.5rem", { lineHeight: "2rem" }],
       },
-      borderRadius: { sm: "2px", DEFAULT: "3px", md: "4px", lg: "4px" },
-      boxShadow: { pop: "0 30px 80px -20px rgba(0,0,0,0.75)" },
+      borderRadius: { sm: "4px", DEFAULT: "6px", md: "8px", lg: "12px" },
+      boxShadow: { pop: "0 8px 24px rgba(31,27,22,0.10), 0 1px 2px rgba(31,27,22,0.06)" },
     },
   },
   plugins: [],
