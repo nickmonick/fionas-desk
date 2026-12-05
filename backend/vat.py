@@ -100,7 +100,7 @@ def find_flags(rows):
             "id": f"rc-{inv[0]['counterparty_vrn']}",
             "client": CLIENT,
             "kind": "vat",
-            "title_plain": f"VAT charged to {customer} that the reverse charge says Sam should not have charged",
+            "title_plain": f"VAT charged to {customer} on reverse charge work",
             "amount": str(total),
             "rule": "The contract says the domestic reverse charge applies, so the customer accounts for the VAT and Sam's invoices should show 0%",
             "rule_ref": RULE_55A,

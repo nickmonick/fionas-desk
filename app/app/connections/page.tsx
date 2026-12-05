@@ -5,23 +5,15 @@ import { AGENT_ID, API, N8N_URL } from "@/lib/api";
 
 const TOOLS = ["list_files", "vat_return", "explain_box", "list_flags", "decide", "decision_log"];
 
-function Status({ state, text }: { state: "ok" | "bad" | "none"; text: string }) {
+function Row({ name, status, detail, dot }: { name: string; status: string; detail?: React.ReactNode; dot?: "ok" | "bad" }) {
   return (
-    <span className="flex items-baseline gap-2 text-sm text-ink-muted">
-      {state !== "none" && <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${state === "ok" ? "bg-ok" : "bg-bad"}`} />}
-      {text}
-    </span>
-  );
-}
-
-function Row({ name, detail, status }: { name: string; detail: React.ReactNode; status: React.ReactNode }) {
-  return (
-    <li className="flex flex-col gap-2 border-b border-line py-4 last:border-b-0 sm:flex-row sm:items-baseline sm:gap-6">
-      <div className="min-w-0 flex-1">
-        <p className="text-base font-medium text-ink">{name}</p>
-        <div className="mt-1 text-sm text-ink-muted">{detail}</div>
-      </div>
-      <div className="sm:w-56">{status}</div>
+    <li className="py-5">
+      <p className="flex items-center gap-2 text-[15px] font-medium text-ink">
+        {name}
+        {dot && <span aria-hidden className={`h-2 w-2 rounded-full ${dot === "ok" ? "bg-ok" : "bg-bad"}`} />}
+      </p>
+      <p className="mt-1 text-[13px] text-ink-muted">{status}</p>
+      {detail && <p className="mt-1 break-all text-[13px] text-ink-dim">{detail}</p>}
     </li>
   );
 }
@@ -36,45 +28,30 @@ export default function ConnectionsPage() {
   }, []);
 
   return (
-    <div className="max-w-3xl space-y-6">
-      <div>
-        <h1 className="font-serif text-3xl font-normal text-ink">Connections</h1>
-        <p className="mt-1 text-sm text-ink-muted">What this desk is wired to right now</p>
-      </div>
-      <ul className="border-y border-line-strong">
+    <div className="mx-auto max-w-3xl">
+      <h1 className="font-serif text-3xl font-normal text-ink">Connections</h1>
+      <p className="mt-2 text-[13px] text-ink-muted">What this desk is wired to right now</p>
+      <ul className="mt-10 divide-y divide-line">
         <Row
           name="Backend API"
-          detail={<span className="num">{API}</span>}
-          status={
-            api === "checking" ? (
-              <Status state="none" text="Checking" />
-            ) : api === "ok" ? (
-              <Status state="ok" text="Connected" />
-            ) : (
-              <Status state="bad" text="Not reachable" />
-            )
-          }
+          dot={api === "checking" ? undefined : api}
+          status={api === "checking" ? "Checking" : api === "ok" ? "Connected" : "Not reachable"}
+          detail={API}
         />
         <Row
           name="MCP server"
-          detail={
-            <span className="flex flex-wrap gap-x-3 gap-y-1">
-              {TOOLS.map((t) => (
-                <span key={t} className="num text-ink-muted">{t}</span>
-              ))}
-            </span>
-          }
-          status={<Status state="none" text="Local, stdio. Started by the MCP client, not checked from this page" />}
+          status="Local, stdio. Started by the MCP client, not checked from this page"
+          detail={`Tools: ${TOOLS.join(", ")}`}
         />
         <Row
           name="ElevenLabs voice agent"
-          detail={AGENT_ID ? <span className="num">{AGENT_ID}</span> : "Set NEXT_PUBLIC_ELEVENLABS_AGENT_ID to connect"}
-          status={<Status state="none" text={AGENT_ID ? "Agent ID set. Connects when you press the voice button" : "Not connected"} />}
+          status={AGENT_ID ? "Agent ID set. Connects when you press the voice button" : "Not connected"}
+          detail={AGENT_ID || "Set NEXT_PUBLIC_ELEVENLABS_AGENT_ID to connect"}
         />
         <Row
           name="n8n"
-          detail={N8N_URL ? <span className="num break-all">{N8N_URL}</span> : "Set NEXT_PUBLIC_N8N_WEBHOOK_URL to connect"}
-          status={<Status state="none" text={N8N_URL ? "Webhook URL set, not tested from this page" : "Not connected"} />}
+          status={N8N_URL ? "Webhook URL set, not tested from this page" : "Not connected"}
+          detail={N8N_URL || "Set NEXT_PUBLIC_N8N_WEBHOOK_URL to connect"}
         />
       </ul>
     </div>

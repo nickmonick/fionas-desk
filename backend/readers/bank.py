@@ -189,7 +189,7 @@ def flags(rows):
             "id": f"bank-new-{re.sub(r'[^0-9]', '', account)}",
             "client": "hughes",
             "kind": "query",
-            "title_plain": f"Payments out of account {account}, which the firm had not seen before this week",
+            "title_plain": f"Payments out of an account the firm had not seen ({account})",
             "amount": str(total),
             "rule": "These lines come from an account that is not in the main bank feed. None of them has been matched to a receipt or a purchase row, so none is in the VAT return.",
             "rule_ref": "Bank reconciliation: every account the business uses must be in the records",

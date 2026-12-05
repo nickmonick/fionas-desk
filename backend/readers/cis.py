@@ -221,8 +221,8 @@ def flags(rows):
                 first_new = next((p for p in history if p["account"] == accounts[-1]), over[0])
                 mismatch = bool(photo and agreement and photo["verification_number"] != agreement["verification_number"])
                 flag |= {
-                    "title_plain": f"{customer} is deducting CIS at {rates} instead of Sam's verified {pct(letter['rate'])}"
-                                   + (f", after it started paying into a different account ({accounts[-1]}) on {first_new['date']}" if switched else ""),
+                    "title_plain": f"{customer} is deducting CIS at {rates}, not Sam's {pct(letter['rate'])}"
+                                   + (", and changed the account it pays" if switched else ""),
                     "rule": f"HMRC registered Sam for deduction at {pct(letter['rate'])} of labour. {customer} took {rates} on {refs}"
                             + (f", and its statement quotes verification number {photo['verification_number']} where the agreement has {agreement['verification_number']}" if mismatch else "")
                             + (". The account it pays into also changed, so this is a bank-detail change as well as a wrong verification" if switched else "")
