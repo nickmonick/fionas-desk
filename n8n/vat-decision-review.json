@@ -1,0 +1,205 @@
+{
+  "name": "Fiona's Desk: VAT decision review",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Every weekday at 8",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1-5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2",
+      "name": "Run now",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "3",
+      "name": "Get flags from the desk",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        100
+      ],
+      "parameters": {
+        "url": "http://localhost:8787/api/flags",
+        "options": {}
+      }
+    },
+    {
+      "id": "4",
+      "name": "Open VAT flag",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        100
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().filter(i => i.json.kind === 'vat' && !i.json.decision);"
+      }
+    },
+    {
+      "id": "5",
+      "name": "Fiona reviews and decides",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        780,
+        100
+      ],
+      "webhookId": "fionas-desk-review",
+      "parameters": {
+        "resume": "form",
+        "formTitle": "A VAT decision is waiting for you",
+        "formDescription": "={{ $json.title_plain }}: \u00a3{{ $json.amount }}. {{ $json.question }} Rule: {{ $json.rule_ref }}",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Decision",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "credit_note"
+                  },
+                  {
+                    "option": "pay_as_invoiced"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Confirmed by",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "6",
+      "name": "Save the decision on the desk",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:8787/api/decide",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ flag_id: $('Open VAT flag').item.json.id, choice: $json['Decision'], by: $json['Confirmed by'], note: 'via n8n' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "7",
+      "name": "New amount owed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        100
+      ],
+      "parameters": {
+        "jsCode": "const r = $input.first().json;\nreturn [{ json: { decision: r.decision.choice, decided_by: r.decision.by, box_1: r.return.boxes['1'].value, box_5_owed_to_hmrc: r.return.boxes['5'].value } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Every weekday at 8": {
+      "main": [
+        [
+          {
+            "node": "Get flags from the desk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run now": {
+      "main": [
+        [
+          {
+            "node": "Get flags from the desk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get flags from the desk": {
+      "main": [
+        [
+          {
+            "node": "Open VAT flag",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open VAT flag": {
+      "main": [
+        [
+          {
+            "node": "Fiona reviews and decides",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fiona reviews and decides": {
+      "main": [
+        [
+          {
+            "node": "Save the decision on the desk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save the decision on the desk": {
+      "main": [
+        [
+          {
+            "node": "New amount owed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -82,7 +82,7 @@ The same decision flow runs outside the app. `backend/agent.py` answers a short 
 - Bank debits with no document are classified by a short keyword list, not a general rule engine.
 - Private use of fuel is not handled.
 - Voice needs a microphone and an ElevenLabs key.
-- n8n is not part of this build. There is no workflow file in the repo. The Connections page has an n8n row that reads "Not connected" unless a webhook URL is set, and nothing calls it.
+- n8n: `n8n/vat-decision-review.json` is a workflow that runs each weekday morning, fetches the open flags from the desk, pauses on a form where Fiona picks and confirms the VAT decision, saves it through `/api/decide` and reads back the new amount owed. Import it into n8n and point the two HTTP nodes at the desk API (n8n cloud needs a public address for it, for example a tunnel). The Connections page row in the app does not test n8n.
 - Nothing is filed with HMRC and no email is sent to Sam or his customers. The output is a working paper and a decision for Fiona.
 
 **Reused, with credits:**
