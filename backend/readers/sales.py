@@ -56,6 +56,10 @@ def read_invoice(path):
     return {k: v for k, v in row.items() if v is not None}
 
 
+def rows():
+    return read_folder(ROOT / "pack/clients/hughes/sales-invoices")
+
+
 def read_folder(folder):
     return [read_invoice(p) for p in sorted(Path(folder).glob("*.pdf"))]
 

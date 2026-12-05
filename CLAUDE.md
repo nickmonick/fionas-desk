@@ -121,6 +121,7 @@ Figures from our research (`docs/intel/hughes.md`, `docs/intel/firm.md`). Stop a
 - The ElevenLabs agent.
 
 **Artem:** `backend/readers/`, everything except sales.
+- **Contract:** each reader module in `backend/readers/` exposes `rows()`, which returns ledger rows. `backend/vat.py` picks up every reader on its own, dedupes by `id` and builds the return. Purchase rows use `kind: "purchase"` with `net` and `vat`. Run `.venv/bin/python -m backend.vat` to see the boxes, and `.venv/bin/python -m tests.test_vat` to check them.
 - **Already done by Nick:** `backend/readers/sales.py`. It reads all 30 Hughes invoices into ledger rows. Run `.venv/bin/python backend/readers/sales.py`. From the raw PDFs it gives Box 1 £3,746.00 (homeowners £2,234.00 + C&P £1,512.00) and Box 6 £29,010.
 - **Purchases (critical path for Box 4 £1,768.40 and Box 7 ~£9,367):**
   - Inputs: receipts and bills in `pack/clients/hughes/receipts/`, the Trademill statements, `van/`.
