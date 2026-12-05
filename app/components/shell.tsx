@@ -185,7 +185,7 @@ function Inner({ children }: { children: ReactNode }) {
             ) : (
               lines.map((l, i) =>
                 l.who === "tool" ? (
-                  <p key={i} className="num text-xs text-ink-dim">read {l.text}</p>
+                  <p key={i} className="num text-xs text-ink-dim">tool {l.text}</p>
                 ) : (
                   <p key={i} className={l.who === "you" ? "text-ink-muted" : "text-ink"}>
                     <span className="mr-2 text-ink-dim">{l.who === "you" ? "You" : "Agent"}</span>

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Download } from "lucide-react";
-import { API, Flag, choiceOf, LogRow, VatReturn, baseName, boxMoney, decide, get, money, where } from "@/lib/api";
+import { API, Flag, Source, choiceOf, LogRow, VatReturn, baseName, boxMoney, decide, get, money, where } from "@/lib/api";
 import { useDesk } from "@/components/shell";
 import { Tick } from "@/components/tick";
 
@@ -18,6 +18,25 @@ const LABELS: Record<string, string> = {
   "9": "Goods acquired from the EU into Northern Ireland",
 };
 const DERIVED: Record<string, string> = { "3": "Worked out as Box 1 plus Box 2", "5": "Worked out as Box 3 minus Box 4" };
+
+const KIND: Record<string, { label: string; moves: string; amount: string }> = {
+  vat: { label: "VAT return", moves: "This decision changes the return", amount: "VAT charged" },
+  cis: { label: "CIS, not part of the VAT return", moves: "No VAT box moves", amount: "over-deducted" },
+  query: { label: "Question for Sam", moves: "No VAT box moves", amount: "paid out, unmatched" },
+};
+const ORDER = ["vat", "cis", "query"];
+const pct = new Intl.NumberFormat("en-GB", { style: "percent", maximumFractionDigits: 1 });
+const facts = (e: Source) =>
+  [
+    e.vat != null && `VAT ${money(e.vat)}`,
+    e.amount != null && money(e.amount),
+    e.labour != null && `labour ${money(e.labour)}`,
+    e.materials != null && `materials ${money(e.materials)}`,
+    e.materials_declared != null && `materials declared ${money(e.materials_declared)}`,
+    e.received != null && `received ${money(e.received)}`,
+    e.cis_deducted != null && `CIS ${money(e.cis_deducted)}`,
+    e.rate_on_labour != null && `${pct.format(Number(e.rate_on_labour))} of labour`,
+  ].filter(Boolean) as string[];
 
 function useTween(target: number | null) {
   const [shown, setShown] = useState(target ?? 0);
@@ -58,13 +77,17 @@ export default function OutputPage() {
 
   useEffect(() => {
     load();
+    const poll = setInterval(load, 5000);
     const on = (e: Event) => {
       const r = (e as CustomEvent).detail as VatReturn | undefined;
       if (r) setRet(r);
       get<LogRow[]>("/api/log").then(setLog).catch(() => {});
     };
     window.addEventListener("desk:changed", on);
-    return () => window.removeEventListener("desk:changed", on);
+    return () => {
+      clearInterval(poll);
+      window.removeEventListener("desk:changed", on);
+    };
   }, [load]);
 
   const box5 = useTween(ret ? Number(ret.boxes["5"].value) : null);
@@ -81,6 +104,8 @@ export default function OutputPage() {
   const allDecided = ret.flags.every((f) => choiceOf(f));
   const signed = ret.complete && allDecided;
   const sel = box ? ret.boxes[box] : null;
+  const flags = [...ret.flags].sort((a, b) => ORDER.indexOf(a.kind || "vat") - ORDER.indexOf(b.kind || "vat"));
+  const waitingVat = flags.filter((f) => (f.kind || "vat") === "vat" && !choiceOf(f)).length;
 
   return (
     <div className="space-y-12">
@@ -143,6 +168,42 @@ export default function OutputPage() {
             </div>
           )}
 
+          {!!ret.notes?.length && (
+            <ul className="space-y-3">
+              {ret.notes.map((n) => (
+                <li key={n.id} className="border-l-2 border-line-strong pl-4">
+                  <p className="text-sm text-ink-muted">{n.text}</p>
+                  <SourceLinks sources={n.sources} />
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {!!ret.declined?.length && (
+            <section aria-labelledby="declined-h" className="rounded-md border border-line">
+              <h2 id="declined-h" className="border-b border-line px-6 py-3 text-ink">Left out of the return, and why</h2>
+              <ul>
+                {ret.declined.map((d, i) => (
+                  <li key={i} className="border-b border-line px-6 py-3 last:border-b-0">
+                    <div className="flex items-baseline gap-4">
+                      <p className="flex-1 text-sm text-ink">
+                        {d.text}
+                        {d.count != null && (
+                          <span className="ml-2 text-xs text-ink-dim">
+                            <span className="num">{d.count}</span> {d.count === 1 ? "line" : "lines"}
+                          </span>
+                        )}
+                      </p>
+                      {d.amount != null && <span className="num text-ink">{money(d.amount)}</span>}
+                    </div>
+                    {!d.text.includes(d.reason) && <p className="text-sm text-ink-muted">{d.reason}</p>}
+                    <SourceLinks sources={d.sources} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           {box && sel && (
             <section aria-label={`Sources for box ${box}`} className="rounded-md border border-line">
               <header className="flex items-baseline gap-3 border-b border-line px-6 py-3">
@@ -185,10 +246,12 @@ export default function OutputPage() {
             <p className="text-sm text-ink-muted">
               {ret.flags.length === 0
                 ? "Nothing needs a decision"
-                : `${ret.flags.filter((f) => !choiceOf(f)).length} of ${ret.flags.length} waiting for a decision`}
+                : `${ret.flags.filter((f) => !choiceOf(f)).length} of ${ret.flags.length} waiting for a decision. ${
+                    waitingVat ? "The first one changes the return" : "None of the open ones changes the return"
+                  }`}
             </p>
           </div>
-          {ret.flags.map((f) => (
+          {flags.map((f) => (
             <FlagCard key={f.id} flag={f} saved={[...log].reverse().find((l) => l.ref === f.id)} onError={setError} />
           ))}
           {error && <p className="text-sm text-ink-muted">{error}</p>}
@@ -215,16 +278,42 @@ export default function OutputPage() {
   );
 }
 
+function SourceLinks({ sources }: { sources?: Source[] }) {
+  const { openSource } = useDesk();
+  const [all, setAll] = useState(false);
+  if (!sources?.length) return null;
+  const shown = all ? sources : sources.slice(0, 3);
+  return (
+    <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+      {shown.map((s, i) => (
+        <button key={i} onClick={() => openSource(s)} className="num text-ink-dim underline-offset-2 hover:text-ink hover:underline">
+          {baseName(s.file)} {where(s)}
+        </button>
+      ))}
+      {sources.length > 3 && (
+        <button onClick={() => setAll(!all)} className="text-ink-muted underline underline-offset-2 hover:text-ink">
+          {all ? "Show fewer" : `Show all ${sources.length}`}
+        </button>
+      )}
+    </p>
+  );
+}
+
 function FlagCard({ flag, saved, onError }: { flag: Flag; saved?: LogRow; onError: (e: string | null) => void }) {
   const { openSource } = useDesk();
   const [busy, setBusy] = useState<string | null>(null);
+  const [all, setAll] = useState(false);
   const chosen = choiceOf(flag);
+  const kind = KIND[flag.kind || "vat"] || KIND.vat;
+  const isVat = (flag.kind || "vat") === "vat";
+  const evidence = all ? flag.evidence : flag.evidence.slice(0, 4);
+  const v = flag.verification;
 
   const pick = async (id: string) => {
     setBusy(id);
     onError(null);
     try {
-      await decide(flag.id, id);
+      await decide(flag.id, id, flag.decides);
     } catch (e) {
       onError(`The decision was not saved: ${(e as Error).message}`);
     } finally {
@@ -233,48 +322,129 @@ function FlagCard({ flag, saved, onError }: { flag: Flag; saved?: LogRow; onErro
   };
 
   return (
-    <article className="rounded-md border border-line bg-bg-surface">
+    <article className={`rounded-md border bg-bg-surface ${isVat ? "border-line-strong" : "border-line"}`}>
+      <p className="flex flex-wrap items-baseline gap-x-3 border-b border-line px-6 py-2 text-xs">
+        <span className={isVat ? "text-accent" : "text-ink"}>{kind.label}</span>
+        <span className="text-ink-dim">{kind.moves}</span>
+        <span className="ml-auto text-ink-muted">{flag.decides} decides</span>
+      </p>
       <div className="space-y-4 px-6 py-5">
         <div className="flex items-start gap-4">
           <h3 className="flex-1 text-lg text-ink">{flag.title_plain}</h3>
-          <span className="num text-xl text-ink">{money(flag.amount)}</span>
+          <span className="text-right">
+            <span className="num block text-xl text-ink">{money(flag.amount)}</span>
+            <span className="block text-xs text-ink-dim">{kind.amount}</span>
+          </span>
         </div>
         <div>
           <p className="text-sm text-ink-muted">{flag.rule}</p>
           <p className="num mt-1 text-xs text-ink-dim">{flag.rule_ref}</p>
         </div>
+        {v && (
+          <p className="border-l-2 border-warn pl-3 text-sm text-ink-muted">
+            Verification number on the statement <span className="num text-ink">{v.on_statement}</span>, on the agreement{" "}
+            <span className="num text-ink">{v.on_agreement}</span>. {v.matches ? "They match" : "They do not match"}
+          </p>
+        )}
+        {!!flag.accounts?.length && (
+          <p className="text-sm text-ink-muted">
+            Paid into <span className="num text-ink">{flag.accounts.join(", then ")}</span>
+          </p>
+        )}
+        {!!flag.payments?.length && (
+          <div className="overflow-x-auto">
+            <table className="w-full text-right text-xs">
+              <thead className="text-ink-dim">
+                <tr>
+                  <th className="py-1 text-left font-normal">Invoice</th>
+                  <th className="py-1 font-normal">Labour</th>
+                  <th className="py-1 font-normal">Received</th>
+                  <th className="py-1 font-normal">CIS taken</th>
+                  <th className="py-1 font-normal">Rate</th>
+                  <th className="py-1 font-normal">Over</th>
+                </tr>
+              </thead>
+              <tbody className="num">
+                {flag.payments.map((p) => {
+                  const over = Number(p.over_deducted) > 0;
+                  return (
+                    <tr key={p.doc_ref} className={`border-t border-line ${over ? "text-ink" : "text-ink-dim"}`}>
+                      <td className="py-1 text-left">{p.doc_ref}</td>
+                      <td className="py-1">{money(p.labour)}</td>
+                      <td className="py-1">{money(p.received)}</td>
+                      <td className="py-1">{money(p.cis_deducted)}</td>
+                      <td className="py-1">{pct.format(Number(p.rate_on_labour))}</td>
+                      <td className="py-1">{money(p.over_deducted)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {!!flag.items?.length && (
+          <table className="w-full text-xs">
+            <tbody>
+              {flag.items.map((it) => (
+                <tr key={it.label} className="border-t border-line first:border-t-0">
+                  <td className="num py-1 text-ink">{it.label}</td>
+                  <td className="py-1 text-right text-ink-dim">
+                    <span className="num">{it.count}</span> {it.count === 1 ? "line" : "lines"}
+                  </td>
+                  <td className="num py-1 text-right text-ink">{money(it.total)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
         <div>
-          <p className="mb-1 text-xs text-ink-dim">Evidence</p>
+          <p className="mb-1 text-xs text-ink-dim">
+            Evidence, <span className="num">{flag.evidence.length}</span> {flag.evidence.length === 1 ? "source" : "sources"}. Click one to
+            open the original
+          </p>
           <ul>
-            {flag.evidence.map((e, i) => (
+            {evidence.map((e, i) => (
               <li key={i}>
                 <button
                   onClick={() => openSource(e)}
-                  className="flex min-h-11 w-full items-center gap-3 rounded px-2 py-1 text-left text-sm transition-colors duration-150 hover:bg-bg-raised"
+                  className="flex min-h-9 w-full items-center gap-3 rounded px-2 py-1 text-left text-sm transition-colors duration-150 hover:bg-bg-raised"
                 >
                   {e.quote ? (
                     <span className="min-w-0 flex-1">
                       <span className="block text-ink-muted">&ldquo;{e.quote}&rdquo;</span>
-                      <span className="num block truncate text-xs text-ink-dim">{baseName(e.file)}</span>
+                      <span className="num block truncate text-xs text-ink-dim">
+                        {baseName(e.file)} {where(e)}
+                        {e.read_by ? `, read by ${e.read_by}` : ""}
+                      </span>
                     </span>
                   ) : (
-                    <>
-                      <span className="num w-20 shrink-0 text-ink">{e.doc_ref}</span>
-                      <span className="num min-w-0 flex-1 truncate text-xs text-ink-dim">{where(e)}</span>
-                      {e.vat && <span className="num text-ink-muted">{money(e.vat)}</span>}
-                    </>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-baseline gap-3">
+                        <span className="num min-w-0 flex-1 truncate text-ink">{e.doc_ref || e.description || baseName(e.file)}</span>
+                        <span className="num shrink-0 text-xs text-ink-muted">{facts(e).join(" · ")}</span>
+                      </span>
+                      <span className="num block truncate text-xs text-ink-dim">
+                        {[e.date, baseName(e.file), where(e)].filter(Boolean).join(" · ")}
+                      </span>
+                    </span>
                   )}
                 </button>
               </li>
             ))}
           </ul>
+          {flag.evidence.length > 4 && (
+            <button
+              onClick={() => setAll(!all)}
+              aria-expanded={all}
+              className="mt-1 min-h-9 px-2 text-xs text-ink-muted underline underline-offset-2 hover:text-ink"
+            >
+              {all ? "Show fewer" : `Show all ${flag.evidence.length}`}
+            </button>
+          )}
         </div>
       </div>
       <div className="space-y-3 border-t border-line px-6 py-5">
-        <p className="text-sm text-ink">
-          <span className="text-ink-dim">{flag.decides} decides </span>
-          {flag.question}
-        </p>
+        <p className="text-sm text-ink">{flag.question}</p>
         <div className="grid gap-2 sm:grid-cols-2">
           {flag.options.map((o) => {
             const on = chosen === o.id;
@@ -300,7 +470,7 @@ function FlagCard({ flag, saved, onError }: { flag: Flag; saved?: LogRow; onErro
         {chosen && (
           <p className="flex items-center gap-2 text-xs text-ink-muted">
             <Tick />
-            Decision saved
+            Decision saved{isVat ? "" : ". The return is unchanged"}
             {saved && <span className="num">{fmtTime(saved.at)}</span>}
           </p>
         )}

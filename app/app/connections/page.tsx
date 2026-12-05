@@ -64,17 +64,17 @@ export default function ConnectionsPage() {
               ))}
             </span>
           }
-          status={<Status state="none" text="Local, stdio" />}
+          status={<Status state="none" text="Local, stdio. Started by the MCP client, not checked from this page" />}
         />
         <Row
           name="ElevenLabs voice agent"
           detail={AGENT_ID ? <span className="num">{AGENT_ID}</span> : "Set NEXT_PUBLIC_ELEVENLABS_AGENT_ID to connect"}
-          status={<Status state={AGENT_ID ? "ok" : "none"} text={AGENT_ID ? "Agent configured" : "Not connected"} />}
+          status={<Status state="none" text={AGENT_ID ? "Agent ID set. Connects when you press the voice button" : "Not connected"} />}
         />
         <Row
           name="n8n"
           detail={N8N_URL ? <span className="num break-all">{N8N_URL}</span> : "Set NEXT_PUBLIC_N8N_WEBHOOK_URL to connect"}
-          status={<Status state={N8N_URL ? "ok" : "none"} text={N8N_URL ? "Webhook configured" : "Not connected"} />}
+          status={<Status state="none" text={N8N_URL ? "Webhook URL set, not tested from this page" : "Not connected"} />}
         />
       </ul>
     </div>

@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FileText, FileJson, Sheet, Image as ImageIcon, Mic, Mail, File } from "lucide-react";
-import { API, FileRow, get } from "@/lib/api";
+import { FileText, FileJson, Sheet, Image as ImageIcon, Mic, Mail, File, Check, X } from "lucide-react";
+import { API, FileRow, get, money } from "@/lib/api";
 import { useDesk } from "@/components/shell";
 
 const ICON: Record<string, typeof File> = {
@@ -62,32 +62,73 @@ export default function IngestPage() {
           {g.rows.length === 0 ? (
             <p className="text-sm text-ink-muted">No files here yet. New files dropped into the folder show up on reload.</p>
           ) : (
-            <ul className="rounded-md border border-line bg-bg-surface">
+            <ul className={`rounded-md border border-line bg-bg-surface ${g.key === "this-week" ? "border-l-2 border-l-accent" : ""}`}>
               <li className="flex items-center gap-4 border-b border-line px-6 py-2 text-xs text-ink-dim">
                 <span className="w-4" />
                 <span className="flex-1">File</span>
                 <span className="w-40">Type</span>
-                <span className="w-28 text-right">Rows read</span>
+                <span className="w-36 text-right">Ledger rows</span>
                 <span className="w-20 text-right">Size</span>
               </li>
               {g.rows.map((f) => {
                 const ext = f.file.split(".").pop()?.toLowerCase() || "";
                 const Icon = ICON[ext] || File;
+                const c = f.checks;
+                const dup = c?.duplicate_of ? [c.duplicate_of].flat() : [];
                 return (
                   <li key={f.file} className="border-b border-line last:border-b-0">
                     <button
                       onClick={() => openSource({ file: f.file })}
-                      className="flex min-h-11 w-full items-center gap-4 px-6 py-2 text-left text-sm transition-colors duration-150 hover:bg-bg-raised"
+                      className="block min-h-11 w-full px-6 py-2 text-left text-sm transition-colors duration-150 hover:bg-bg-raised"
                     >
+                      <span className="flex items-center gap-4">
                       <Icon size={16} strokeWidth={1.5} className="shrink-0 text-ink-dim" />
                       <span className="num min-w-0 flex-1 truncate text-ink" title={f.file}>
                         {f.file.replace(root(f.file) + "/", "")}
+                        {g.key === "this-week" && <span className="ml-3 font-sans text-xs text-accent">New</span>}
                       </span>
                       <span className="w-40 text-ink-muted">{f.kind}</span>
-                      <span className={`num w-28 text-right ${f.rows_read ? "text-ink" : "text-ink-dim"}`}>
-                        {f.rows_read ? f.rows_read : "not read yet"}
+                      <span className={`num w-36 text-right ${f.rows_read ? "text-ink" : "text-ink-dim"}`}>
+                        {f.rows_read ? f.rows_read : dup.length ? "duplicate, none kept" : "not in the ledger"}
                       </span>
                       <span className="num w-20 text-right text-ink-dim">{size(f.bytes)}</span>
+                      </span>
+                      {c && (
+                        <span className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 pl-8 text-xs text-ink-muted">
+                          <span>{c.format}</span>
+                          {c.account && <span className="num">{c.account}</span>}
+                          <span>
+                            <span className="num">{c.rows_read}</span> lines read
+                          </span>
+                          <span className={c.duplicates_dropped ? "text-ink" : ""}>
+                            <span className="num">{c.duplicates_dropped}</span> of <span className="num">{c.rows_read}</span> dropped as
+                            duplicates{dup.length ? ` of ${dup.map((d) => d.split("/").slice(-2).join("/")).join(", ")}` : ""}
+                          </span>
+                          <span>
+                            <span className="num">{c.rows_kept}</span> kept
+                          </span>
+                          {c.opening_balance != null && (
+                            <span>
+                              opening <span className="num">{money(c.opening_balance)}</span>
+                            </span>
+                          )}
+                          {c.closing_balance != null && (
+                            <span>
+                              closing <span className="num">{money(c.closing_balance)}</span>
+                            </span>
+                          )}
+                          {c.balance_rolls != null && (
+                            <span className="flex items-center gap-1 text-ink">
+                              {c.balance_rolls ? (
+                                <Check size={14} strokeWidth={2} className="text-ok" aria-hidden />
+                              ) : (
+                                <X size={14} strokeWidth={2} className="text-bad" aria-hidden />
+                              )}
+                              {c.balance_rolls ? "balance rolls line by line" : "balance does not roll"}
+                            </span>
+                          )}
+                        </span>
+                      )}
                     </button>
                   </li>
                 );

@@ -13,7 +13,17 @@ export function SourceViewer({ src, onClose }: { src: Source; onClose: () => voi
   const [err, setErr] = useState<string | null>(null);
   const mark = useRef<HTMLDivElement>(null);
   const isText = ["csv", "json", "txt", "md", "eml"].includes(kind);
-  const target = kind === "csv" && src.row != null ? src.row + 1 : src.line;
+  const rows = text?.split("\n") ?? [];
+  const nth = rows.flatMap((l, i) => (l.includes('"TransactionId"') ? [i + 1] : []));
+  const targets = new Set<number | undefined>(
+    kind === "csv" && src.row != null
+      ? [src.row]
+      : kind === "json" && src.row != null
+        ? [nth[src.row - 1]]
+        : src.lines?.length
+          ? src.lines
+          : [src.line],
+  );
 
   useEffect(() => {
     setText(null);
@@ -86,12 +96,12 @@ export function SourceViewer({ src, onClose }: { src: Source; onClose: () => voi
             <p className="p-5 text-sm text-ink-dim">Loading the file</p>
           ) : (
             <pre className="num py-3 text-xs leading-5 text-ink-muted">
-              {text.split("\n").map((l, i) => {
-                const hit = target === i + 1;
+              {rows.map((l, i) => {
+                const hit = targets.has(i + 1);
                 return (
                   <div
                     key={i}
-                    ref={hit ? mark : undefined}
+                    ref={hit && !targets.has(i) ? mark : undefined}
                     className={hit ? "border-l-2 border-accent bg-accent-weak text-ink" : "border-l-2 border-transparent"}
                   >
                     <span className="inline-block w-14 select-none pr-3 text-right text-ink-dim">{i + 1}</span>
