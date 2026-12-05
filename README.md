@@ -8,7 +8,7 @@
 ## The problem
 At quarter end Sam's records reach Keane & Keith as invoice PDFs, a bank feed, receipts and contractor statements, and Fiona Keane has to sign a VAT return she cannot easily trace back to them. Fiona's Desk builds the return in code from the raw files, links every figure to its source, and sends Fiona only the questions the records leave open.
 
-Demo: <link>
+Demo: https://www.loom.com/share/3d1c194c30484c64a78f07bc2d07eaa0
 
 ## One result you can verify
 - **Start files:** `pack/clients/hughes/sales-invoices/HB-0414.pdf` (also HB-0424 and HB-0434) and the contract `pack/clients/hughes/contracts/Calloway_Pike_Subcontract_Order_CP-2026-084.pdf`.
