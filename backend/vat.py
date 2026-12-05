@@ -16,7 +16,22 @@ CONTRACTS = ROOT / "pack/clients/hughes/contracts"
 RULE_55A = "VATA 1994 s55A, domestic reverse charge for construction services"
 
 
+_cache = {}
+
+
+def signature():
+    paths = [*(ROOT / "pack/clients/hughes").rglob("*"), *(ROOT / "pack/this-week/hughes").rglob("*"), *(ROOT / "backend/readers").glob("*.py")]
+    return tuple(sorted((str(p), p.stat().st_mtime) for p in paths if p.is_file()))
+
+
 def load_rows():
+    sig = signature()
+    if _cache.get("sig") != sig:
+        _cache.update(sig=sig, rows=_read_all())
+    return _cache["rows"]
+
+
+def _read_all():
     rows = []
     import backend.readers as readers
     for mod in pkgutil.iter_modules(readers.__path__):
