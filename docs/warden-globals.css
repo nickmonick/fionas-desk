@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  /* palette as rgb channels so tailwind can add opacity (bg-accent/20).
+     the website (apps/website) palette with a glacier blue accent. on
+     localhost the palette panel overrides these live. */
+  --c-bg: 5 5 5;               /* #050505 page */
+  --c-surface: 10 10 10;       /* #0A0A0A cards, panels */
+  --c-raised: 24 24 24;        /* #181818 raised panels, the chosen tab */
+  --c-line: 28 28 28;          /* #1C1C1C hairline, card borders */
+  --c-line-strong: 44 44 44;   /* #2C2C2C */
+  --c-ink: 236 235 231;        /* #ECEBE7 main text */
+  --c-ink-muted: 185 184 178;  /* #B9B8B2 secondary text */
+  --c-ink-dim: 122 122 117;    /* #7A7A75 hints */
+  --c-accent: 27 166 205;      /* #1BA6CD glacier blue */
+  --c-accent-weak: 9 34 41;    /* accent tint on the page colour */
+  --c-accent-hover: 84 188 218;
+  --c-on-accent: 5 5 5;        /* text on an accent button */
+}
+
+/* top bar sizes. --head-side is the space kept clear either side of the centred search. */
+:root {
+  --head-side: 0px;
+  --head-h: 4rem; /* top bar height, --head-pad of it empty space above the bar's row */
+  --head-pad: 0px;
+}
+@media (min-width: 640px) {
