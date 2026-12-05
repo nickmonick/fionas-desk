@@ -199,7 +199,7 @@ def flags(rows):
             "decides": "Tom",
             "question": f"Ask Sam what this account is for and which of these are business costs? {listing}.",
             "options": [
-                {"id": "ask_sam", "label": "Ask Sam", "effect": "Adds the question to the next message to Sam. No VAT box changes"},
+                {"id": "ask_sam", "label": "Ask Sam", "effect": "Records it as a question for Sam. No VAT box changes"},
                 {"id": "noted", "label": "Noted, no action", "effect": "Logged. No VAT box changes"},
             ],
         })

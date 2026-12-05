@@ -59,6 +59,15 @@ Her answer is saved to `data/decisions.json`, the return is recomputed, and the 
 
 Text inside client documents is treated as evidence, never as instructions.
 
+## Reaching Fiona where she works
+
+The same decision flow runs outside the app. `backend/agent.py` answers a short set of messages (status, flags, a flag's evidence, a choice) from the same code as the app, repeats the choice back, and saves nothing until she replies yes.
+
+- Telegram: `backend/channels/telegram.py` is a bot that shows each open item with buttons. It needs `TELEGRAM_BOT_TOKEN` in `.env`; run `.venv/bin/python -m backend.channels.telegram`. It is tested against a stand-in for Telegram's API (`tests/test_telegram.py`), not yet against the live service.
+- Any other channel: `POST /api/message` with `{"channel", "user", "text"}` returns the reply and its buttons. Check it with `.venv/bin/python -m tests.test_agent`.
+- Replies are rule based. No language model is involved, so it understands those messages and button presses, not free conversation.
+- WhatsApp and Slack are not connected. Both would call the same endpoint.
+
 ## What is mocked and what is reused
 **Real:**
 - PDF parsing, the VAT calculation, the reverse-charge flag, saved decisions, the decision log and the xlsx export.
@@ -92,6 +101,7 @@ python3 pack/starter/check.py
 Fill in `.env` with your own values (placeholders shown):
 ```
 ELEVENLABS_API_KEY=<your-elevenlabs-key>
+TELEGRAM_BOT_TOKEN=<optional-telegram-bot-token>
 ELEVENLABS_AGENT_ID=<your-agent-id>
 ```
 and `app/.env.local`:

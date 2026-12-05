@@ -103,6 +103,9 @@ class Handler(BaseHTTPRequestHandler):
             if url.path == "/api/decide":
                 d = vat.save_decision(body["flag_id"], body["choice"], body.get("by", "Fiona"), body.get("note", ""))
                 return self.send(200, {"decision": d, "return": vat.vat_return()})
+            if url.path == "/api/message":
+                from backend import agent
+                return self.send(200, agent.handle(str(body["channel"]), str(body["user"]), str(body["text"])))
             self.send(404, {"error": "unknown"})
         except (KeyError, ValueError) as e:
             self.send(400, {"error": str(e)})

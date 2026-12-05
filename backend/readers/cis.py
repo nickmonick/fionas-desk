@@ -239,7 +239,7 @@ def flags(rows):
                     "question": f"Ask {customer} to re-verify Sam with HMRC and confirm the account it now pays into, so the £{total:,.2f} over-deducted on {refs} is put right?",
                     "options": [
                         {"id": f"ask_{slug(customer)}_reverify", "label": f"Ask {customer.split()[0]} to re-verify Sam",
-                         "effect": "Drafts the request for Fiona to send. No VAT box changes"},
+                         "effect": "Records that Fiona will raise it with the contractor. No VAT box changes"},
                         {"id": "leave_as_is", "label": "Leave as is", "effect": "Sam reclaims the extra through Self Assessment. No VAT box changes"},
                     ],
                 }
@@ -257,7 +257,7 @@ def flags(rows):
                                 + [letter_ev | {"basis": letter.get("basis")}],
                     "question": f"Ask {customer} to correct its CIS returns for {refs} and refund the £{total:,.2f} taken on materials?",
                     "options": [
-                        {"id": f"ask_{slug(customer)}_correct", "label": f"Ask {customer.split()[0]} to correct it", "effect": "Drafts the request for Fiona to send. No VAT box changes"},
+                        {"id": f"ask_{slug(customer)}_correct", "label": f"Ask {customer.split()[0]} to correct it", "effect": "Records that Fiona will raise it with the contractor. No VAT box changes"},
                         {"id": "leave_as_is", "label": "Leave as is", "effect": "Sam reclaims the extra through Self Assessment. No VAT box changes"},
                     ],
                 }
