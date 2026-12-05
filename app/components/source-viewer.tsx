@@ -52,7 +52,7 @@ export function SourceViewer({ src, onClose }: { src: Source; onClose: () => voi
     <div aria-hidden onClick={onClose} className="fixed inset-0 z-[60] bg-[rgba(31,27,22,0.3)]" />
     <aside
       aria-label="Source file"
-      className="fixed inset-y-3 right-3 z-[60] flex w-[calc(100%-1.5rem)] max-w-[44rem] flex-col overflow-hidden rounded-lg border border-line-strong bg-bg-surface"
+      className="fixed inset-y-3 right-3 z-[60] flex w-[calc(100%-1.5rem)] max-w-[56rem] flex-col overflow-hidden rounded-lg border border-line-strong bg-bg-surface"
     >
       <header className="flex items-center gap-1 border-b border-line py-3 pl-5 pr-3">
         <div className="min-w-0 flex-1">
@@ -84,7 +84,7 @@ export function SourceViewer({ src, onClose }: { src: Source; onClose: () => voi
       ) : null}
       <div className="min-h-0 flex-1 overflow-auto">
         {kind === "pdf" ? (
-          <iframe title={src.file} src={`${url}#page=${src.page || 1}`} className="h-full w-full bg-white" />
+          <iframe title={src.file} src={`${url}#page=${src.page || 1}&toolbar=0&navpanes=0&view=FitH`} className="h-full w-full bg-white" />
         ) : ["jpg", "jpeg", "png"].includes(kind) ? (
           <img src={url} alt={src.file} className="mx-auto max-w-full p-5" />
         ) : ["opus", "mp3", "m4a", "ogg", "wav"].includes(kind) ? (
