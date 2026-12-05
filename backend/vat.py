@@ -82,6 +82,7 @@ def find_flags(rows):
         flags.append({
             "id": f"rc-{inv[0]['counterparty_vrn']}",
             "client": CLIENT,
+            "kind": "vat",
             "title_plain": f"VAT charged to {customer} that the reverse charge says Sam should not have charged",
             "amount": str(total),
             "rule": "The contract says the domestic reverse charge applies, so the customer accounts for the VAT and Sam's invoices should show 0%",
@@ -96,7 +97,13 @@ def find_flags(rows):
                 {"id": "pay_as_invoiced", "label": "Pay as invoiced", "effect": "Box 1 keeps the VAT shown on the invoices, which stays due until corrected"},
             ],
         })
-    return flags
+    from backend.readers import bank, cis
+    return flags + cis.flags(rows) + bank.flags(rows)
+
+
+def bank_checks():
+    from backend.readers import bank
+    return bank.checks()
 
 
 def load_decisions():
@@ -130,7 +137,7 @@ def vat_return(rows=None, decisions=None):
     decisions = load_decisions() if decisions is None else decisions
     flags = find_flags(rows)
     chosen = {d["flag_id"]: d["choice"] for d in decisions}
-    corrected = {i for f in flags if chosen.get(f["id"]) == "credit_note" for i in f["invoices"]}
+    corrected = {i for f in flags if f["kind"] == "vat" and chosen.get(f["id"]) == "credit_note" for i in f["invoices"]}
     boxes = {str(n): {"value": Decimal(0), "sources": []} for n in range(1, 10)}
 
     def add(box, amount, r):
@@ -138,7 +145,7 @@ def vat_return(rows=None, decisions=None):
         boxes[box]["sources"].append({"id": r["id"], "amount": str(amount), **r["source"]})
 
     for r in rows:
-        if not in_period(r) or r["kind"] not in {"sale", "purchase"}:
+        if r["kind"] not in {"sale", "purchase"} or not in_period(r):
             continue
         net, vat = Decimal(r["net"]), Decimal(r.get("vat", "0"))
         if r["kind"] == "sale":

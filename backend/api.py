@@ -27,6 +27,7 @@ KINDS = {
 def files():
     rows = vat.load_rows()
     used = Counter(r["source"]["file"] for r in rows)
+    checks = {c["file"]: c for c in vat.bank_checks()}
     out = []
     for base in WATCH:
         for p in sorted(base.rglob("*")):
@@ -38,6 +39,7 @@ def files():
                     "kind": KINDS.get(p.suffix.lower(), p.suffix.lstrip(".") or "file"),
                     "rows_read": used.get(rel, 0),
                     "bytes": p.stat().st_size,
+                    **({"checks": checks[rel]} if rel in checks else {}),
                 })
     return out
 
@@ -78,6 +80,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, vat.vat_return()["flags"])
             if url.path == "/api/files":
                 return self.send(200, files())
+            if url.path == "/api/checks":
+                return self.send(200, vat.bank_checks())
             if url.path == "/api/log":
                 return self.send(200, read_log())
             if url.path == "/api/source":
