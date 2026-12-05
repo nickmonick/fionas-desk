@@ -1,0 +1,2544 @@
+{
+ "client": "Hughes Build & Renovate (Sam Hughes)",
+ "vrn": "GB901248211",
+ "quarter": {
+  "start": "2026-09-01",
+  "end": "2026-11-30",
+  "basis": "invoice (accruals)"
+ },
+ "boxes": {
+  "as_invoiced": {
+   "1": "3746.00",
+   "2": "0.00",
+   "3": "3746.00",
+   "4": "1768.40",
+   "5": "1977.60",
+   "6": "29010",
+   "7": "9650",
+   "8": "0",
+   "9": "0"
+  },
+  "rules_applied": {
+   "1": "2234.00",
+   "2": "0.00",
+   "3": "2234.00",
+   "4": "1768.40",
+   "5": "465.60",
+   "6": "29010",
+   "7": "9650",
+   "8": "0",
+   "9": "0"
+  }
+ },
+ "box_sources": {
+  "1": [
+   "pack/clients/hughes/sales-invoices/HB-0412.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0413.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0414.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0415.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0416.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0417.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0418.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0419.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0420.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0421.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0422.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0423.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0424.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0425.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0426.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0427.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0428.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0429.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0430.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0431.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0432.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0433.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0434.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0435.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0436.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0437.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0438.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0439.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0440.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0441.pdf"
+  ],
+  "4": [
+   "pack/clients/hughes/receipts/Keane_Keith_Fee_2026-09.pdf",
+   "pack/clients/hughes/receipts/Keane_Keith_Fee_2026-10.pdf",
+   "pack/clients/hughes/receipts/Keane_Keith_Fee_2026-11.pdf",
+   "pack/clients/hughes/receipts/fuel_2026-09-03_01.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-09-08_02.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-09-13_03.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-09-18_04.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-09-23_05.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-09-28_06.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-10-03_07.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-10-08_08.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-10-13_09.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-10-18_10.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-10-24_11.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-10-29_12.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-11-03_13.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-11-08_14.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-11-13_15.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-11-18_16.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-11-23_17.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-11-28_18.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-09-04_01.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-09-11_02.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-09-19_03.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-09-26_04.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-10-04_05.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-10-12_06.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-11-04_09.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-11-11_10.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-11-18_11.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-11-25_12.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-10-19_07.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-10-26_08.jpg",
+   "pack/clients/hughes/receipts/Hardhat_Insurance_Schedule_2026.pdf",
+   "pack/clients/hughes/receipts/Hardhat_Insurance_Schedule_2026.pdf",
+   "pack/clients/hughes/receipts/Hardhat_Insurance_Schedule_2026.pdf",
+   "pack/clients/hughes/receipts/Heathfield_Garage_MOT_2026-10-20.pdf",
+   "pack/clients/hughes/receipts/Britline_Mobile_2026-09.pdf",
+   "pack/clients/hughes/receipts/Britline_Mobile_2026-10.pdf",
+   "pack/clients/hughes/receipts/Britline_Mobile_2026-11.pdf",
+   "pack/clients/hughes/receipts/Surrey_Skip_SSG-2041.pdf",
+   "pack/clients/hughes/receipts/Surrey_Skip_SSG-2088.pdf",
+   "pack/clients/hughes/receipts/Surrey_Skip_SSG-2135.pdf",
+   "pack/clients/hughes/receipts/Surrey_Skip_SSG-2179.pdf",
+   "pack/clients/hughes/receipts/Wandle_Timber_WTS-3104.pdf",
+   "pack/clients/hughes/receipts/Wandle_Timber_WTS-3142.pdf",
+   "pack/clients/hughes/receipts/Wandle_Timber_WTS-3189.pdf",
+   "pack/clients/hughes/receipts/Wandle_Timber_WTS-3224.pdf",
+   "pack/clients/hughes/receipts/Wandle_Timber_WTS-3267.pdf",
+   "pack/clients/hughes/receipts/Wandle_Timber_WTS-3305.pdf",
+   "pack/clients/hughes/receipts/Wandle_Timber_WTS-3348.pdf",
+   "pack/clients/hughes/receipts/Wandle_Timber_WTS-3382.pdf",
+   "pack/clients/hughes/receipts/Wandle_Timber_WTS-3419.pdf",
+   "pack/clients/hughes/receipts/Toolbox_Hire_TBH-7712.pdf",
+   "pack/clients/hughes/receipts/Toolbox_Hire_TBH-7759.pdf",
+   "pack/clients/hughes/receipts/Toolbox_Hire_TBH-7804.pdf",
+   "pack/clients/hughes/receipts/Toolbox_Hire_TBH-7851.pdf",
+   "pack/clients/hughes/receipts/Toolbox_Hire_TBH-7898.pdf",
+   "pack/clients/hughes/receipts/Toolbox_Hire_TBH-7934.pdf",
+   "pack/clients/hughes/merchant-statements/Trademill_Statement_2026-09.pdf",
+   "pack/clients/hughes/merchant-statements/Trademill_Statement_2026-10.pdf",
+   "pack/clients/hughes/merchant-statements/Trademill_Statement_2026-11.pdf",
+   "pack/this-week/hughes/whatsapp/WhatsApp Chat - Sam Hughes/00000023-PHOTO-2026-09-02-22-41-50.jpg",
+   "pack/clients/hughes/receipts/IMG_4417.jpg",
+   "pack/clients/hughes/receipts/IMG_4424.jpg",
+   "pack/clients/hughes/receipts/IMG_4431.jpg",
+   "pack/clients/hughes/receipts/IMG_4438.jpg",
+   "pack/clients/hughes/receipts/IMG_4489.jpg",
+   "pack/clients/hughes/receipts/IMG_4452.jpg",
+   "pack/clients/hughes/receipts/IMG_4459.jpg",
+   "pack/clients/hughes/receipts/IMG_4466.jpg",
+   "pack/clients/hughes/receipts/IMG_4473.jpg",
+   "pack/clients/hughes/receipts/IMG_4480.jpg",
+   "pack/clients/hughes/receipts/IMG_4487.jpg"
+  ],
+  "6": [
+   "pack/clients/hughes/sales-invoices/HB-0412.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0413.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0414.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0415.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0416.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0417.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0418.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0419.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0420.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0421.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0422.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0423.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0424.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0425.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0426.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0427.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0428.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0429.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0430.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0431.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0432.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0433.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0434.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0435.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0436.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0437.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0438.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0439.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0440.pdf",
+   "pack/clients/hughes/sales-invoices/HB-0441.pdf"
+  ],
+  "7": [
+   "pack/clients/hughes/receipts/Keane_Keith_Fee_2026-09.pdf",
+   "pack/clients/hughes/receipts/Keane_Keith_Fee_2026-10.pdf",
+   "pack/clients/hughes/receipts/Keane_Keith_Fee_2026-11.pdf",
+   "pack/clients/hughes/receipts/fuel_2026-09-03_01.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-09-08_02.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-09-13_03.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-09-18_04.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-09-23_05.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-09-28_06.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-10-03_07.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-10-08_08.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-10-13_09.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-10-18_10.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-10-24_11.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-10-29_12.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-11-03_13.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-11-08_14.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-11-13_15.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-11-18_16.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-11-23_17.jpg",
+   "pack/clients/hughes/receipts/fuel_2026-11-28_18.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-09-04_01.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-09-11_02.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-09-19_03.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-09-26_04.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-10-04_05.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-10-12_06.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-11-04_09.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-11-11_10.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-11-18_11.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-11-25_12.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-10-19_07.jpg",
+   "pack/clients/hughes/receipts/hardware_2026-10-26_08.jpg",
+   "pack/clients/hughes/receipts/Hardhat_Insurance_Schedule_2026.pdf",
+   "pack/clients/hughes/receipts/Hardhat_Insurance_Schedule_2026.pdf",
+   "pack/clients/hughes/receipts/Hardhat_Insurance_Schedule_2026.pdf",
+   "pack/clients/hughes/receipts/Heathfield_Garage_MOT_2026-10-20.pdf",
+   "pack/clients/hughes/receipts/Britline_Mobile_2026-09.pdf",
+   "pack/clients/hughes/receipts/Britline_Mobile_2026-10.pdf",
+   "pack/clients/hughes/receipts/Britline_Mobile_2026-11.pdf",
+   "pack/clients/hughes/receipts/Surrey_Skip_SSG-2041.pdf",
+   "pack/clients/hughes/receipts/Surrey_Skip_SSG-2088.pdf",
+   "pack/clients/hughes/receipts/Surrey_Skip_SSG-2135.pdf",
+   "pack/clients/hughes/receipts/Surrey_Skip_SSG-2179.pdf",
+   "pack/clients/hughes/receipts/Wandle_Timber_WTS-3104.pdf",
+   "pack/clients/hughes/receipts/Wandle_Timber_WTS-3142.pdf",
+   "pack/clients/hughes/receipts/Wandle_Timber_WTS-3189.pdf",
+   "pack/clients/hughes/receipts/Wandle_Timber_WTS-3224.pdf",
+   "pack/clients/hughes/receipts/Wandle_Timber_WTS-3267.pdf",
+   "pack/clients/hughes/receipts/Wandle_Timber_WTS-3305.pdf",
+   "pack/clients/hughes/receipts/Wandle_Timber_WTS-3348.pdf",
+   "pack/clients/hughes/receipts/Wandle_Timber_WTS-3382.pdf",
+   "pack/clients/hughes/receipts/Wandle_Timber_WTS-3419.pdf",
+   "pack/clients/hughes/receipts/Toolbox_Hire_TBH-7712.pdf",
+   "pack/clients/hughes/receipts/Toolbox_Hire_TBH-7759.pdf",
+   "pack/clients/hughes/receipts/Toolbox_Hire_TBH-7804.pdf",
+   "pack/clients/hughes/receipts/Toolbox_Hire_TBH-7851.pdf",
+   "pack/clients/hughes/receipts/Toolbox_Hire_TBH-7898.pdf",
+   "pack/clients/hughes/receipts/Toolbox_Hire_TBH-7934.pdf",
+   "pack/clients/hughes/merchant-statements/Trademill_Statement_2026-09.pdf",
+   "pack/clients/hughes/merchant-statements/Trademill_Statement_2026-10.pdf",
+   "pack/clients/hughes/merchant-statements/Trademill_Statement_2026-11.pdf",
+   "pack/this-week/hughes/whatsapp/WhatsApp Chat - Sam Hughes/00000023-PHOTO-2026-09-02-22-41-50.jpg",
+   "pack/clients/hughes/receipts/IMG_4417.jpg",
+   "pack/clients/hughes/receipts/IMG_4424.jpg",
+   "pack/clients/hughes/receipts/IMG_4431.jpg",
+   "pack/clients/hughes/receipts/IMG_4438.jpg",
+   "pack/clients/hughes/receipts/IMG_4489.jpg",
+   "pack/clients/hughes/receipts/IMG_4452.jpg",
+   "pack/clients/hughes/receipts/IMG_4459.jpg",
+   "pack/clients/hughes/receipts/IMG_4466.jpg",
+   "pack/clients/hughes/receipts/IMG_4473.jpg",
+   "pack/clients/hughes/receipts/IMG_4480.jpg",
+   "pack/clients/hughes/receipts/IMG_4487.jpg",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-09.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-10.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json",
+   "pack/clients/hughes/bank/transactions-2026-11.json"
+  ]
+ },
+ "box7_composition": {
+  "documented_inputs_net": "9184.85",
+  "undocumented_business_bank_costs": {
+   "bank_fee": "15.00",
+   "dart_charge": "30.00",
+   "parking": "252.60",
+   "trade_waste": "108.00",
+   "van_wash": "60.00"
+  },
+  "total_before_truncation": "9650.45",
+  "excluded_from_box7": {
+   "vehicle_finance_repayments": "1167.00",
+   "drawings_main": "8850.00",
+   "hmrc_vat_dd": "1485.60",
+   "second_account_items": "flagged pending business/personal review"
+  }
+ },
+ "adjustments": [
+  {
+   "invoice": "HB-0414",
+   "customer": "Calloway & Pike Construction Ltd",
+   "vat_charged": "506.00",
+   "correct_vat": "0.00",
+   "rule": "Domestic reverse charge for building and construction services: customer accounts for VAT",
+   "rule_ref": "VATA 1994 s55A; subcontract order CP-2026-084; Keane & Keith VAT checklist item 8",
+   "evidence": [
+    "pack/clients/hughes/sales-invoices/HB-0414.pdf",
+    "pack/clients/hughes/contracts/Calloway_Pike_Subcontract_Order_CP-2026-084.pdf"
+   ]
+  },
+  {
+   "invoice": "HB-0424",
+   "customer": "Calloway & Pike Construction Ltd",
+   "vat_charged": "532.00",
+   "correct_vat": "0.00",
+   "rule": "Domestic reverse charge for building and construction services: customer accounts for VAT",
+   "rule_ref": "VATA 1994 s55A; subcontract order CP-2026-084; Keane & Keith VAT checklist item 8",
+   "evidence": [
+    "pack/clients/hughes/sales-invoices/HB-0424.pdf",
+    "pack/clients/hughes/contracts/Calloway_Pike_Subcontract_Order_CP-2026-084.pdf"
+   ]
+  },
+  {
+   "invoice": "HB-0434",
+   "customer": "Calloway & Pike Construction Ltd",
+   "vat_charged": "474.00",
+   "correct_vat": "0.00",
+   "rule": "Domestic reverse charge for building and construction services: customer accounts for VAT",
+   "rule_ref": "VATA 1994 s55A; subcontract order CP-2026-084; Keane & Keith VAT checklist item 8",
+   "evidence": [
+    "pack/clients/hughes/sales-invoices/HB-0434.pdf",
+    "pack/clients/hughes/contracts/Calloway_Pike_Subcontract_Order_CP-2026-084.pdf"
+   ]
+  }
+ ],
+ "sales_invoices": [
+  {
+   "doc": "HB-0412",
+   "date": "01/09/2026",
+   "customer": "Brixmoor Developments Ltd",
+   "net": "1350.00",
+   "vat": "0.00",
+   "gross": "1350.00",
+   "treatment": "reverse_charge",
+   "labour": "1350.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0412.pdf"
+  },
+  {
+   "doc": "HB-0413",
+   "date": "04/09/2026",
+   "customer": "Deepak & Meera Patel",
+   "net": "650.00",
+   "vat": "130.00",
+   "gross": "780.00",
+   "treatment": "standard",
+   "labour": "0.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0413.pdf"
+  },
+  {
+   "doc": "HB-0414",
+   "date": "10/09/2026",
+   "customer": "Calloway & Pike Construction Ltd",
+   "net": "2530.00",
+   "vat": "506.00",
+   "gross": "3036.00",
+   "treatment": "standard",
+   "labour": "1850.00",
+   "materials": "680.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0414.pdf"
+  },
+  {
+   "doc": "HB-0415",
+   "date": "11/09/2026",
+   "customer": "Graham & Sue Whitaker",
+   "net": "560.00",
+   "vat": "112.00",
+   "gross": "672.00",
+   "treatment": "standard",
+   "labour": "0.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0415.pdf"
+  },
+  {
+   "doc": "HB-0416",
+   "date": "15/09/2026",
+   "customer": "Brixmoor Developments Ltd",
+   "net": "1570.00",
+   "vat": "0.00",
+   "gross": "1570.00",
+   "treatment": "reverse_charge",
+   "labour": "1450.00",
+   "materials": "120.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0416.pdf"
+  },
+  {
+   "doc": "HB-0417",
+   "date": "17/09/2026",
+   "customer": "Liam & Lucy Gallagher",
+   "net": "440.00",
+   "vat": "88.00",
+   "gross": "528.00",
+   "treatment": "standard",
+   "labour": "0.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0417.pdf"
+  },
+  {
+   "doc": "HB-0418",
+   "date": "21/09/2026",
+   "customer": "Deepak & Meera Patel",
+   "net": "1150.00",
+   "vat": "230.00",
+   "gross": "1380.00",
+   "treatment": "standard",
+   "labour": "0.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0418.pdf"
+  },
+  {
+   "doc": "HB-0419",
+   "date": "25/09/2026",
+   "customer": "Kavita Sharma",
+   "net": "600.00",
+   "vat": "120.00",
+   "gross": "720.00",
+   "treatment": "standard",
+   "labour": "0.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0419.pdf"
+  },
+  {
+   "doc": "HB-0420",
+   "date": "29/09/2026",
+   "customer": "Brixmoor Developments Ltd",
+   "net": "1400.00",
+   "vat": "0.00",
+   "gross": "1400.00",
+   "treatment": "reverse_charge",
+   "labour": "1400.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0420.pdf"
+  },
+  {
+   "doc": "HB-0421",
+   "date": "02/10/2026",
+   "customer": "Paul & Karen McAllister",
+   "net": "350.00",
+   "vat": "70.00",
+   "gross": "420.00",
+   "treatment": "standard",
+   "labour": "0.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0421.pdf"
+  },
+  {
+   "doc": "HB-0422",
+   "date": "06/10/2026",
+   "customer": "Nadia Hassan",
+   "net": "380.00",
+   "vat": "76.00",
+   "gross": "456.00",
+   "treatment": "standard",
+   "labour": "0.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0422.pdf"
+  },
+  {
+   "doc": "HB-0423",
+   "date": "09/10/2026",
+   "customer": "Claire & Owen Bennett",
+   "net": "850.00",
+   "vat": "170.00",
+   "gross": "1020.00",
+   "treatment": "standard",
+   "labour": "0.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0423.pdf"
+  },
+  {
+   "doc": "HB-0424",
+   "date": "10/10/2026",
+   "customer": "Calloway & Pike Construction Ltd",
+   "net": "2660.00",
+   "vat": "532.00",
+   "gross": "3192.00",
+   "treatment": "standard",
+   "labour": "1920.00",
+   "materials": "740.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0424.pdf"
+  },
+  {
+   "doc": "HB-0425",
+   "date": "13/10/2026",
+   "customer": "Brixmoor Developments Ltd",
+   "net": "1600.00",
+   "vat": "0.00",
+   "gross": "1600.00",
+   "treatment": "reverse_charge",
+   "labour": "1500.00",
+   "materials": "100.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0425.pdf"
+  },
+  {
+   "doc": "HB-0426",
+   "date": "15/10/2026",
+   "customer": "Paul & Karen McAllister",
+   "net": "550.00",
+   "vat": "110.00",
+   "gross": "660.00",
+   "treatment": "standard",
+   "labour": "0.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0426.pdf"
+  },
+  {
+   "doc": "HB-0427",
+   "date": "19/10/2026",
+   "customer": "Benjamin & Amy Cho",
+   "net": "340.00",
+   "vat": "68.00",
+   "gross": "408.00",
+   "treatment": "standard",
+   "labour": "0.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0427.pdf"
+  },
+  {
+   "doc": "HB-0428",
+   "date": "23/10/2026",
+   "customer": "Claire & Owen Bennett",
+   "net": "850.00",
+   "vat": "170.00",
+   "gross": "1020.00",
+   "treatment": "standard",
+   "labour": "0.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0428.pdf"
+  },
+  {
+   "doc": "HB-0429",
+   "date": "26/10/2026",
+   "customer": "Hannah Osei",
+   "net": "550.00",
+   "vat": "110.00",
+   "gross": "660.00",
+   "treatment": "standard",
+   "labour": "0.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0429.pdf"
+  },
+  {
+   "doc": "HB-0430",
+   "date": "27/10/2026",
+   "customer": "Brixmoor Developments Ltd",
+   "net": "1420.00",
+   "vat": "0.00",
+   "gross": "1420.00",
+   "treatment": "reverse_charge",
+   "labour": "1420.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0430.pdf"
+  },
+  {
+   "doc": "HB-0431",
+   "date": "02/11/2026",
+   "customer": "Alastair & Beth MacLeod",
+   "net": "310.00",
+   "vat": "62.00",
+   "gross": "372.00",
+   "treatment": "standard",
+   "labour": "0.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0431.pdf"
+  },
+  {
+   "doc": "HB-0432",
+   "date": "04/11/2026",
+   "customer": "David & Rachel Goldstein",
+   "net": "320.00",
+   "vat": "64.00",
+   "gross": "384.00",
+   "treatment": "standard",
+   "labour": "0.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0432.pdf"
+  },
+  {
+   "doc": "HB-0433",
+   "date": "06/11/2026",
+   "customer": "Tariq Mahmood",
+   "net": "520.00",
+   "vat": "104.00",
+   "gross": "624.00",
+   "treatment": "standard",
+   "labour": "0.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0433.pdf"
+  },
+  {
+   "doc": "HB-0434",
+   "date": "10/11/2026",
+   "customer": "Calloway & Pike Construction Ltd",
+   "net": "2370.00",
+   "vat": "474.00",
+   "gross": "2844.00",
+   "treatment": "standard",
+   "labour": "1780.00",
+   "materials": "590.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0434.pdf"
+  },
+  {
+   "doc": "HB-0435",
+   "date": "10/11/2026",
+   "customer": "Brixmoor Developments Ltd",
+   "net": "1560.00",
+   "vat": "0.00",
+   "gross": "1560.00",
+   "treatment": "reverse_charge",
+   "labour": "1480.00",
+   "materials": "80.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0435.pdf"
+  },
+  {
+   "doc": "HB-0436",
+   "date": "12/11/2026",
+   "customer": "Sophie & Jakub Kowalski",
+   "net": "380.00",
+   "vat": "76.00",
+   "gross": "456.00",
+   "treatment": "standard",
+   "labour": "0.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0436.pdf"
+  },
+  {
+   "doc": "HB-0437",
+   "date": "13/11/2026",
+   "customer": "Hannah Osei",
+   "net": "1100.00",
+   "vat": "220.00",
+   "gross": "1320.00",
+   "treatment": "standard",
+   "labour": "0.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0437.pdf"
+  },
+  {
+   "doc": "HB-0438",
+   "date": "16/11/2026",
+   "customer": "David & Rachel Goldstein",
+   "net": "640.00",
+   "vat": "128.00",
+   "gross": "768.00",
+   "treatment": "standard",
+   "labour": "0.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0438.pdf"
+  },
+  {
+   "doc": "HB-0439",
+   "date": "19/11/2026",
+   "customer": "Mark & Siobhan O'Connor",
+   "net": "290.00",
+   "vat": "58.00",
+   "gross": "348.00",
+   "treatment": "standard",
+   "labour": "0.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0439.pdf"
+  },
+  {
+   "doc": "HB-0440",
+   "date": "24/11/2026",
+   "customer": "Brixmoor Developments Ltd",
+   "net": "1380.00",
+   "vat": "0.00",
+   "gross": "1380.00",
+   "treatment": "reverse_charge",
+   "labour": "1380.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0440.pdf"
+  },
+  {
+   "doc": "HB-0441",
+   "date": "25/11/2026",
+   "customer": "Rebecca & Sami Al-Mansoor",
+   "net": "340.00",
+   "vat": "68.00",
+   "gross": "408.00",
+   "treatment": "standard",
+   "labour": "0.00",
+   "materials": "0.00",
+   "source": "pack/clients/hughes/sales-invoices/HB-0441.pdf"
+  }
+ ],
+ "sales_summary": {
+  "homeowners_net": "11170.00",
+  "homeowners_vat": "2234.00",
+  "calloway_pike_net": "7560.00",
+  "calloway_pike_vat_charged": "1512.00",
+  "brixmoor_net": "10280.00",
+  "brixmoor_vat_charged": "0.00"
+ },
+ "purchases": [
+  {
+   "doc": "KK-2026-801",
+   "supplier": "Keane & Keith FEE NOTE",
+   "category": "accountancy",
+   "net": "240.00",
+   "vat": "48.00",
+   "gross": "288.00",
+   "source": "pack/clients/hughes/receipts/Keane_Keith_Fee_2026-09.pdf"
+  },
+  {
+   "doc": "KK-2026-802",
+   "supplier": "Keane & Keith FEE NOTE",
+   "category": "accountancy",
+   "net": "240.00",
+   "vat": "48.00",
+   "gross": "288.00",
+   "source": "pack/clients/hughes/receipts/Keane_Keith_Fee_2026-10.pdf"
+  },
+  {
+   "doc": "KK-2026-803",
+   "supplier": "Keane & Keith FEE NOTE",
+   "category": "accountancy",
+   "net": "240.00",
+   "vat": "48.00",
+   "gross": "288.00",
+   "source": "pack/clients/hughes/receipts/Keane_Keith_Fee_2026-11.pdf"
+  },
+  {
+   "doc": "fuel_2026-09-03_01",
+   "supplier": "Purley Way Service Station",
+   "category": "fuel",
+   "net": "55.00",
+   "vat": "11.00",
+   "gross": "66.00",
+   "source": "pack/clients/hughes/receipts/fuel_2026-09-03_01.jpg"
+  },
+  {
+   "doc": "fuel_2026-09-08_02",
+   "supplier": "Beddington Fuel Mart",
+   "category": "fuel",
+   "net": "60.50",
+   "vat": "12.10",
+   "gross": "72.60",
+   "source": "pack/clients/hughes/receipts/fuel_2026-09-08_02.jpg"
+  },
+  {
+   "doc": "fuel_2026-09-13_03",
+   "supplier": "South Croydon Forecourt",
+   "category": "fuel",
+   "net": "52.50",
+   "vat": "10.50",
+   "gross": "63.00",
+   "source": "pack/clients/hughes/receipts/fuel_2026-09-13_03.jpg"
+  },
+  {
+   "doc": "fuel_2026-09-18_04",
+   "supplier": "Purley Way Service Station",
+   "category": "fuel",
+   "net": "58.50",
+   "vat": "11.70",
+   "gross": "70.20",
+   "source": "pack/clients/hughes/receipts/fuel_2026-09-18_04.jpg"
+  },
+  {
+   "doc": "fuel_2026-09-23_05",
+   "supplier": "Beddington Fuel Mart",
+   "category": "fuel",
+   "net": "57.00",
+   "vat": "11.40",
+   "gross": "68.40",
+   "source": "pack/clients/hughes/receipts/fuel_2026-09-23_05.jpg"
+  },
+  {
+   "doc": "fuel_2026-09-28_06",
+   "supplier": "South Croydon Forecourt",
+   "category": "fuel",
+   "net": "62.00",
+   "vat": "12.40",
+   "gross": "74.40",
+   "source": "pack/clients/hughes/receipts/fuel_2026-09-28_06.jpg"
+  },
+  {
+   "doc": "fuel_2026-10-03_07",
+   "supplier": "Purley Way Service Station",
+   "category": "fuel",
+   "net": "58.00",
+   "vat": "11.60",
+   "gross": "69.60",
+   "source": "pack/clients/hughes/receipts/fuel_2026-10-03_07.jpg"
+  },
+  {
+   "doc": "fuel_2026-10-08_08",
+   "supplier": "Beddington Fuel Mart",
+   "category": "fuel",
+   "net": "54.50",
+   "vat": "10.90",
+   "gross": "65.40",
+   "source": "pack/clients/hughes/receipts/fuel_2026-10-08_08.jpg"
+  },
+  {
+   "doc": "fuel_2026-10-13_09",
+   "supplier": "South Croydon Forecourt",
+   "category": "fuel",
+   "net": "61.00",
+   "vat": "12.20",
+   "gross": "73.20",
+   "source": "pack/clients/hughes/receipts/fuel_2026-10-13_09.jpg"
+  },
+  {
+   "doc": "fuel_2026-10-18_10",
+   "supplier": "Purley Way Service Station",
+   "category": "fuel",
+   "net": "56.50",
+   "vat": "11.30",
+   "gross": "67.80",
+   "source": "pack/clients/hughes/receipts/fuel_2026-10-18_10.jpg"
+  },
+  {
+   "doc": "fuel_2026-10-24_11",
+   "supplier": "Beddington Fuel Mart",
+   "category": "fuel",
+   "net": "59.50",
+   "vat": "11.90",
+   "gross": "71.40",
+   "source": "pack/clients/hughes/receipts/fuel_2026-10-24_11.jpg"
+  },
+  {
+   "doc": "fuel_2026-10-29_12",
+   "supplier": "South Croydon Forecourt",
+   "category": "fuel",
+   "net": "55.50",
+   "vat": "11.10",
+   "gross": "66.60",
+   "source": "pack/clients/hughes/receipts/fuel_2026-10-29_12.jpg"
+  },
+  {
+   "doc": "fuel_2026-11-03_13",
+   "supplier": "Purley Way Service Station",
+   "category": "fuel",
+   "net": "59.00",
+   "vat": "11.80",
+   "gross": "70.80",
+   "source": "pack/clients/hughes/receipts/fuel_2026-11-03_13.jpg"
+  },
+  {
+   "doc": "fuel_2026-11-08_14",
+   "supplier": "Beddington Fuel Mart",
+   "category": "fuel",
+   "net": "54.00",
+   "vat": "10.80",
+   "gross": "64.80",
+   "source": "pack/clients/hughes/receipts/fuel_2026-11-08_14.jpg"
+  },
+  {
+   "doc": "fuel_2026-11-13_15",
+   "supplier": "South Croydon Forecourt",
+   "category": "fuel",
+   "net": "60.00",
+   "vat": "12.00",
+   "gross": "72.00",
+   "source": "pack/clients/hughes/receipts/fuel_2026-11-13_15.jpg"
+  },
+  {
+   "doc": "fuel_2026-11-18_16",
+   "supplier": "Purley Way Service Station",
+   "category": "fuel",
+   "net": "57.00",
+   "vat": "11.40",
+   "gross": "68.40",
+   "source": "pack/clients/hughes/receipts/fuel_2026-11-18_16.jpg"
+  },
+  {
+   "doc": "fuel_2026-11-23_17",
+   "supplier": "Beddington Fuel Mart",
+   "category": "fuel",
+   "net": "61.50",
+   "vat": "12.30",
+   "gross": "73.80",
+   "source": "pack/clients/hughes/receipts/fuel_2026-11-23_17.jpg"
+  },
+  {
+   "doc": "fuel_2026-11-28_18",
+   "supplier": "South Croydon Forecourt",
+   "category": "fuel",
+   "net": "56.00",
+   "vat": "11.20",
+   "gross": "67.20",
+   "source": "pack/clients/hughes/receipts/fuel_2026-11-28_18.jpg"
+  },
+  {
+   "doc": "HW-01",
+   "supplier": "South London Fixings",
+   "category": "hardware",
+   "net": "24.00",
+   "vat": "4.80",
+   "gross": "28.80",
+   "source": "pack/clients/hughes/receipts/hardware_2026-09-04_01.jpg"
+  },
+  {
+   "doc": "HW-02",
+   "supplier": "Purley Trade Hardware",
+   "category": "hardware",
+   "net": "28.50",
+   "vat": "5.70",
+   "gross": "34.20",
+   "source": "pack/clients/hughes/receipts/hardware_2026-09-11_02.jpg"
+  },
+  {
+   "doc": "HW-03",
+   "supplier": "Croydon Plumbing Supplies",
+   "category": "hardware",
+   "net": "35.50",
+   "vat": "7.10",
+   "gross": "42.60",
+   "source": "pack/clients/hughes/receipts/hardware_2026-09-19_03.jpg"
+  },
+  {
+   "doc": "HW-04",
+   "supplier": "South London Fixings",
+   "category": "hardware",
+   "net": "20.00",
+   "vat": "4.00",
+   "gross": "24.00",
+   "source": "pack/clients/hughes/receipts/hardware_2026-09-26_04.jpg"
+  },
+  {
+   "doc": "HW-05",
+   "supplier": "Purley Trade Hardware",
+   "category": "hardware",
+   "net": "26.00",
+   "vat": "5.20",
+   "gross": "31.20",
+   "source": "pack/clients/hughes/receipts/hardware_2026-10-04_05.jpg"
+  },
+  {
+   "doc": "HW-06",
+   "supplier": "Croydon Plumbing Supplies",
+   "category": "hardware",
+   "net": "38.00",
+   "vat": "7.60",
+   "gross": "45.60",
+   "source": "pack/clients/hughes/receipts/hardware_2026-10-12_06.jpg"
+  },
+  {
+   "doc": "HW-09",
+   "supplier": "Croydon Plumbing Supplies",
+   "category": "hardware",
+   "net": "28.00",
+   "vat": "5.60",
+   "gross": "33.60",
+   "source": "pack/clients/hughes/receipts/hardware_2026-11-04_09.jpg"
+  },
+  {
+   "doc": "HW-10",
+   "supplier": "South London Fixings",
+   "category": "hardware",
+   "net": "34.50",
+   "vat": "6.90",
+   "gross": "41.40",
+   "source": "pack/clients/hughes/receipts/hardware_2026-11-11_10.jpg"
+  },
+  {
+   "doc": "HW-11",
+   "supplier": "Purley Trade Hardware",
+   "category": "hardware",
+   "net": "24.50",
+   "vat": "4.90",
+   "gross": "29.40",
+   "source": "pack/clients/hughes/receipts/hardware_2026-11-18_11.jpg"
+  },
+  {
+   "doc": "HW-12",
+   "supplier": "Croydon Plumbing Supplies",
+   "category": "hardware",
+   "net": "30.00",
+   "vat": "6.00",
+   "gross": "36.00",
+   "source": "pack/clients/hughes/receipts/hardware_2026-11-25_12.jpg"
+  },
+  {
+   "doc": "hardware_2026-10-19_07",
+   "supplier": "South London Fixings",
+   "category": "hardware",
+   "net": "22.50",
+   "vat": "4.50",
+   "gross": "27.00",
+   "source": "pack/clients/hughes/receipts/hardware_2026-10-19_07.jpg"
+  },
+  {
+   "doc": "hardware_2026-10-26_08",
+   "supplier": "Purley Trade Hardware",
+   "category": "hardware",
+   "net": "32.00",
+   "vat": "6.40",
+   "gross": "38.40",
+   "source": "pack/clients/hughes/receipts/hardware_2026-10-26_08.jpg"
+  },
+  {
+   "doc": "HHI-TRD-2026-8812-2026-09",
+   "supplier": "Hardhat Insurance",
+   "category": "insurance",
+   "net": "84.00",
+   "vat": "0.00",
+   "gross": "84.00",
+   "source": "pack/clients/hughes/receipts/Hardhat_Insurance_Schedule_2026.pdf"
+  },
+  {
+   "doc": "HHI-TRD-2026-8812-2026-10",
+   "supplier": "Hardhat Insurance",
+   "category": "insurance",
+   "net": "84.00",
+   "vat": "0.00",
+   "gross": "84.00",
+   "source": "pack/clients/hughes/receipts/Hardhat_Insurance_Schedule_2026.pdf"
+  },
+  {
+   "doc": "HHI-TRD-2026-8812-2026-11",
+   "supplier": "Hardhat Insurance",
+   "category": "insurance",
+   "net": "84.00",
+   "vat": "0.00",
+   "gross": "84.00",
+   "source": "pack/clients/hughes/receipts/Hardhat_Insurance_Schedule_2026.pdf"
+  },
+  {
+   "doc": "HG-MOT-2010",
+   "supplier": "Heathfield Garage Croydon GARAGE RECEIPT",
+   "category": "mot",
+   "net": "90.85",
+   "vat": "0.00",
+   "gross": "90.85",
+   "source": "pack/clients/hughes/receipts/Heathfield_Garage_MOT_2026-10-20.pdf"
+  },
+  {
+   "doc": "BLM-202609-412",
+   "supplier": "Britline Mobile MONTHLY BILL",
+   "category": "phone",
+   "net": "35.00",
+   "vat": "7.00",
+   "gross": "42.00",
+   "source": "pack/clients/hughes/receipts/Britline_Mobile_2026-09.pdf"
+  },
+  {
+   "doc": "BLM-202610-412",
+   "supplier": "Britline Mobile MONTHLY BILL",
+   "category": "phone",
+   "net": "35.00",
+   "vat": "7.00",
+   "gross": "42.00",
+   "source": "pack/clients/hughes/receipts/Britline_Mobile_2026-10.pdf"
+  },
+  {
+   "doc": "BLM-202611-412",
+   "supplier": "Britline Mobile MONTHLY BILL",
+   "category": "phone",
+   "net": "35.00",
+   "vat": "7.00",
+   "gross": "42.00",
+   "source": "pack/clients/hughes/receipts/Britline_Mobile_2026-11.pdf"
+  },
+  {
+   "doc": "SSG-2041",
+   "supplier": "Surrey Skip & Grab Ltd VAT INVOICE",
+   "category": "skip",
+   "net": "245.00",
+   "vat": "49.00",
+   "gross": "294.00",
+   "source": "pack/clients/hughes/receipts/Surrey_Skip_SSG-2041.pdf"
+  },
+  {
+   "doc": "SSG-2088",
+   "supplier": "Surrey Skip & Grab Ltd VAT INVOICE",
+   "category": "skip",
+   "net": "195.00",
+   "vat": "39.00",
+   "gross": "234.00",
+   "source": "pack/clients/hughes/receipts/Surrey_Skip_SSG-2088.pdf"
+  },
+  {
+   "doc": "SSG-2135",
+   "supplier": "Surrey Skip & Grab Ltd VAT INVOICE",
+   "category": "skip",
+   "net": "245.00",
+   "vat": "49.00",
+   "gross": "294.00",
+   "source": "pack/clients/hughes/receipts/Surrey_Skip_SSG-2135.pdf"
+  },
+  {
+   "doc": "SSG-2179",
+   "supplier": "Surrey Skip & Grab Ltd VAT INVOICE",
+   "category": "skip",
+   "net": "195.00",
+   "vat": "39.00",
+   "gross": "234.00",
+   "source": "pack/clients/hughes/receipts/Surrey_Skip_SSG-2179.pdf"
+  },
+  {
+   "doc": "WTS-3104",
+   "supplier": "Wandle Timber & Sheet Ltd INVOICE",
+   "category": "timber",
+   "net": "148.00",
+   "vat": "29.60",
+   "gross": "177.60",
+   "source": "pack/clients/hughes/receipts/Wandle_Timber_WTS-3104.pdf"
+  },
+  {
+   "doc": "WTS-3142",
+   "supplier": "Wandle Timber & Sheet Ltd INVOICE",
+   "category": "timber",
+   "net": "124.50",
+   "vat": "24.90",
+   "gross": "149.40",
+   "source": "pack/clients/hughes/receipts/Wandle_Timber_WTS-3142.pdf"
+  },
+  {
+   "doc": "WTS-3189",
+   "supplier": "Wandle Timber & Sheet Ltd INVOICE",
+   "category": "timber",
+   "net": "162.00",
+   "vat": "32.40",
+   "gross": "194.40",
+   "source": "pack/clients/hughes/receipts/Wandle_Timber_WTS-3189.pdf"
+  },
+  {
+   "doc": "WTS-3224",
+   "supplier": "Wandle Timber & Sheet Ltd INVOICE",
+   "category": "timber",
+   "net": "156.00",
+   "vat": "31.20",
+   "gross": "187.20",
+   "source": "pack/clients/hughes/receipts/Wandle_Timber_WTS-3224.pdf"
+  },
+  {
+   "doc": "WTS-3267",
+   "supplier": "Wandle Timber & Sheet Ltd INVOICE",
+   "category": "timber",
+   "net": "134.00",
+   "vat": "26.80",
+   "gross": "160.80",
+   "source": "pack/clients/hughes/receipts/Wandle_Timber_WTS-3267.pdf"
+  },
+  {
+   "doc": "WTS-3305",
+   "supplier": "Wandle Timber & Sheet Ltd INVOICE",
+   "category": "timber",
+   "net": "178.00",
+   "vat": "35.60",
+   "gross": "213.60",
+   "source": "pack/clients/hughes/receipts/Wandle_Timber_WTS-3305.pdf"
+  },
+  {
+   "doc": "WTS-3348",
+   "supplier": "Wandle Timber & Sheet Ltd INVOICE",
+   "category": "timber",
+   "net": "146.50",
+   "vat": "29.30",
+   "gross": "175.80",
+   "source": "pack/clients/hughes/receipts/Wandle_Timber_WTS-3348.pdf"
+  },
+  {
+   "doc": "WTS-3382",
+   "supplier": "Wandle Timber & Sheet Ltd INVOICE",
+   "category": "timber",
+   "net": "118.00",
+   "vat": "23.60",
+   "gross": "141.60",
+   "source": "pack/clients/hughes/receipts/Wandle_Timber_WTS-3382.pdf"
+  },
+  {
+   "doc": "WTS-3419",
+   "supplier": "Wandle Timber & Sheet Ltd INVOICE",
+   "category": "timber",
+   "net": "138.00",
+   "vat": "27.60",
+   "gross": "165.60",
+   "source": "pack/clients/hughes/receipts/Wandle_Timber_WTS-3419.pdf"
+  },
+  {
+   "doc": "TBH-7712",
+   "supplier": "Toolbox Hire HIRE RECEIPT",
+   "category": "tool_hire",
+   "net": "76.00",
+   "vat": "15.20",
+   "gross": "91.20",
+   "source": "pack/clients/hughes/receipts/Toolbox_Hire_TBH-7712.pdf"
+  },
+  {
+   "doc": "TBH-7759",
+   "supplier": "Toolbox Hire HIRE RECEIPT",
+   "category": "tool_hire",
+   "net": "64.00",
+   "vat": "12.80",
+   "gross": "76.80",
+   "source": "pack/clients/hughes/receipts/Toolbox_Hire_TBH-7759.pdf"
+  },
+  {
+   "doc": "TBH-7804",
+   "supplier": "Toolbox Hire HIRE RECEIPT",
+   "category": "tool_hire",
+   "net": "68.00",
+   "vat": "13.60",
+   "gross": "81.60",
+   "source": "pack/clients/hughes/receipts/Toolbox_Hire_TBH-7804.pdf"
+  },
+  {
+   "doc": "TBH-7851",
+   "supplier": "Toolbox Hire HIRE RECEIPT",
+   "category": "tool_hire",
+   "net": "72.00",
+   "vat": "14.40",
+   "gross": "86.40",
+   "source": "pack/clients/hughes/receipts/Toolbox_Hire_TBH-7851.pdf"
+  },
+  {
+   "doc": "TBH-7898",
+   "supplier": "Toolbox Hire HIRE RECEIPT",
+   "category": "tool_hire",
+   "net": "88.00",
+   "vat": "17.60",
+   "gross": "105.60",
+   "source": "pack/clients/hughes/receipts/Toolbox_Hire_TBH-7898.pdf"
+  },
+  {
+   "doc": "TBH-7934",
+   "supplier": "Toolbox Hire HIRE RECEIPT",
+   "category": "tool_hire",
+   "net": "62.00",
+   "vat": "12.40",
+   "gross": "74.40",
+   "source": "pack/clients/hughes/receipts/Toolbox_Hire_TBH-7934.pdf"
+  },
+  {
+   "doc": "Trademill_Statement_2026-09.pdf",
+   "supplier": "Trademill Builders Merchants",
+   "category": "trademill_account",
+   "net": "1048.00",
+   "vat": "209.60",
+   "gross": "1257.60",
+   "source": "pack/clients/hughes/merchant-statements/Trademill_Statement_2026-09.pdf"
+  },
+  {
+   "doc": "Trademill_Statement_2026-10.pdf",
+   "supplier": "Trademill Builders Merchants",
+   "category": "trademill_account",
+   "net": "1090.00",
+   "vat": "218.00",
+   "gross": "1308.00",
+   "source": "pack/clients/hughes/merchant-statements/Trademill_Statement_2026-10.pdf"
+  },
+  {
+   "doc": "Trademill_Statement_2026-11.pdf",
+   "supplier": "Trademill Builders Merchants",
+   "category": "trademill_account",
+   "net": "1070.50",
+   "vat": "214.10",
+   "gross": "1284.60",
+   "source": "pack/clients/hughes/merchant-statements/Trademill_Statement_2026-11.pdf"
+  },
+  {
+   "doc": "TM-TILL-44102",
+   "supplier": "Trademill Builders Merchants",
+   "category": "trademill_till",
+   "net": "57.00",
+   "vat": "11.40",
+   "gross": "68.40",
+   "source": "pack/this-week/hughes/whatsapp/WhatsApp Chat - Sam Hughes/00000023-PHOTO-2026-09-02-22-41-50.jpg"
+  },
+  {
+   "doc": "TM-TILL-44219",
+   "supplier": "Trademill Builders Merchants",
+   "category": "trademill_till",
+   "net": "55.00",
+   "vat": "11.00",
+   "gross": "66.00",
+   "source": "pack/clients/hughes/receipts/IMG_4417.jpg"
+  },
+  {
+   "doc": "TM-TILL-44351",
+   "supplier": "{Trademill Builders Merchants",
+   "category": "trademill_till",
+   "net": "55.00",
+   "vat": "11.00",
+   "gross": "66.00",
+   "source": "pack/clients/hughes/receipts/IMG_4424.jpg"
+  },
+  {
+   "doc": "TM-TILL-44488",
+   "supplier": "Trademill Builders Merchants",
+   "category": "trademill_till",
+   "net": "43.00",
+   "vat": "8.60",
+   "gross": "51.60",
+   "source": "pack/clients/hughes/receipts/IMG_4431.jpg"
+  },
+  {
+   "doc": "TM-TILL-44610",
+   "supplier": "Trademill Builders Merchants",
+   "category": "trademill_till",
+   "net": "54.00",
+   "vat": "10.80",
+   "gross": "64.80",
+   "source": "pack/clients/hughes/receipts/IMG_4438.jpg"
+  },
+  {
+   "doc": "TM-TILL-44762",
+   "supplier": "Trademill Builders Merchants",
+   "category": "trademill_till",
+   "net": "177.00",
+   "vat": "35.40",
+   "gross": "212.40",
+   "source": "pack/clients/hughes/receipts/IMG_4489.jpg"
+  },
+  {
+   "doc": "TM-TILL-44890",
+   "supplier": "Trademill Builders Merchants",
+   "category": "trademill_till",
+   "net": "44.00",
+   "vat": "8.80",
+   "gross": "52.80",
+   "source": "pack/clients/hughes/receipts/IMG_4452.jpg"
+  },
+  {
+   "doc": "TM-TILL-45014",
+   "supplier": "Trademill Builders Merchants",
+   "category": "trademill_till",
+   "net": "69.00",
+   "vat": "13.80",
+   "gross": "82.80",
+   "source": "pack/clients/hughes/receipts/IMG_4459.jpg"
+  },
+  {
+   "doc": "TM-TILL-45138",
+   "supplier": "Trademill Builders Merchants",
+   "category": "trademill_till",
+   "net": "61.00",
+   "vat": "12.20",
+   "gross": "73.20",
+   "source": "pack/clients/hughes/receipts/IMG_4466.jpg"
+  },
+  {
+   "doc": "TM-TILL-45266",
+   "supplier": "Trademill Builders Merchants",
+   "category": "trademill_till",
+   "net": "49.00",
+   "vat": "9.80",
+   "gross": "58.80",
+   "source": "pack/clients/hughes/receipts/IMG_4473.jpg"
+  },
+  {
+   "doc": "TM-TILL-45391",
+   "supplier": "Trademill Builders Merchants",
+   "category": "trademill_till",
+   "net": "49.00",
+   "vat": "9.80",
+   "gross": "58.80",
+   "source": "pack/clients/hughes/receipts/IMG_4480.jpg"
+  },
+  {
+   "doc": "TM-TILL-45507",
+   "supplier": "Trademill Builders Merchants",
+   "category": "trademill_till",
+   "net": "99.00",
+   "vat": "19.80",
+   "gross": "118.80",
+   "source": "pack/clients/hughes/receipts/IMG_4487.jpg"
+  }
+ ],
+ "purchase_summary": {
+  "documented_input_vat_box4": "1768.40",
+  "documented_net": "9184.85",
+  "undocumented_bank_costs": [
+   {
+    "date": "2026-09-01",
+    "desc": "CARD 2345 CROYDON COUNCIL PARKING",
+    "amount": "3.40",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-02",
+    "desc": "CARD 2345 SUTTON PAYBYPHONE",
+    "amount": "4.20",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-03",
+    "desc": "CARD 2345 BROMLEY PAYBYPHONE",
+    "amount": "5.10",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-04",
+    "desc": "CARD 2345 NORBURY PAYBYPHONE",
+    "amount": "3.80",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-06",
+    "desc": "CARD 2345 CROYDON HAND VAN WASH",
+    "amount": "10.00",
+    "category": "van_wash",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-07",
+    "desc": "CARD 2345 CROYDON COUNCIL PARKING",
+    "amount": "4.60",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-08",
+    "desc": "CARD 2345 SUTTON PAYBYPHONE",
+    "amount": "5.40",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-09",
+    "desc": "CARD 2345 BROMLEY PAYBYPHONE",
+    "amount": "3.20",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-10",
+    "desc": "CARD 2345 NORBURY PAYBYPHONE",
+    "amount": "4.80",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-10",
+    "desc": "CARD 2345 DART CHARGE CROSSING",
+    "amount": "5.00",
+    "category": "dart_charge",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-11",
+    "desc": "CARD 2345 CROYDON COUNCIL PARKING",
+    "amount": "4.00",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-14",
+    "desc": "CARD 2345 SUTTON PAYBYPHONE",
+    "amount": "3.60",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-15",
+    "desc": "CARD 2345 BROMLEY PAYBYPHONE",
+    "amount": "3.40",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-15",
+    "desc": "CARD 2345 CROYDON COUNCIL TRADE TIP",
+    "amount": "18.00",
+    "category": "trade_waste",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-16",
+    "desc": "CARD 2345 NORBURY PAYBYPHONE",
+    "amount": "4.20",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-17",
+    "desc": "CARD 2345 CROYDON COUNCIL PARKING",
+    "amount": "5.10",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-18",
+    "desc": "CARD 2345 SUTTON PAYBYPHONE",
+    "amount": "3.80",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-20",
+    "desc": "CARD 2345 CROYDON HAND VAN WASH",
+    "amount": "10.00",
+    "category": "van_wash",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-21",
+    "desc": "CARD 2345 BROMLEY PAYBYPHONE",
+    "amount": "4.60",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-22",
+    "desc": "CARD 2345 NORBURY PAYBYPHONE",
+    "amount": "5.40",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-23",
+    "desc": "CARD 2345 CROYDON COUNCIL PARKING",
+    "amount": "3.20",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-24",
+    "desc": "CARD 2345 SUTTON PAYBYPHONE",
+    "amount": "4.80",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-24",
+    "desc": "CARD 2345 DART CHARGE CROSSING",
+    "amount": "5.00",
+    "category": "dart_charge",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-25",
+    "desc": "CARD 2345 BROMLEY PAYBYPHONE",
+    "amount": "4.00",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-28",
+    "desc": "CARD 2345 NORBURY PAYBYPHONE",
+    "amount": "3.60",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-28",
+    "desc": "CARD 2345 CROYDON COUNCIL TRADE TIP",
+    "amount": "18.00",
+    "category": "trade_waste",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-09-30",
+    "desc": "FOUNDRY BANK MONTHLY ACCOUNT FEE",
+    "amount": "5.00",
+    "category": "bank_fee",
+    "source": "pack/clients/hughes/bank/transactions-2026-09.json"
+   },
+   {
+    "date": "2026-10-01",
+    "desc": "CARD 2345 SUTTON PAYBYPHONE",
+    "amount": "4.20",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-02",
+    "desc": "CARD 2345 BROMLEY PAYBYPHONE",
+    "amount": "5.10",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-03",
+    "desc": "CARD 2345 NORBURY PAYBYPHONE",
+    "amount": "3.80",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-04",
+    "desc": "CARD 2345 CROYDON COUNCIL PARKING",
+    "amount": "4.60",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-04",
+    "desc": "CARD 2345 CROYDON HAND VAN WASH",
+    "amount": "10.00",
+    "category": "van_wash",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-07",
+    "desc": "CARD 2345 SUTTON PAYBYPHONE",
+    "amount": "5.40",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-08",
+    "desc": "CARD 2345 BROMLEY PAYBYPHONE",
+    "amount": "3.20",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-09",
+    "desc": "CARD 2345 NORBURY PAYBYPHONE",
+    "amount": "4.80",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-10",
+    "desc": "CARD 2345 CROYDON COUNCIL PARKING",
+    "amount": "4.00",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-10",
+    "desc": "CARD 2345 CROYDON COUNCIL TRADE TIP",
+    "amount": "18.00",
+    "category": "trade_waste",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-11",
+    "desc": "CARD 2345 SUTTON PAYBYPHONE",
+    "amount": "3.60",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-14",
+    "desc": "CARD 2345 BROMLEY PAYBYPHONE",
+    "amount": "3.40",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-15",
+    "desc": "CARD 2345 NORBURY PAYBYPHONE",
+    "amount": "4.20",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-15",
+    "desc": "CARD 2345 DART CHARGE CROSSING",
+    "amount": "5.00",
+    "category": "dart_charge",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-16",
+    "desc": "CARD 2345 CROYDON COUNCIL PARKING",
+    "amount": "5.10",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-17",
+    "desc": "CARD 2345 SUTTON PAYBYPHONE",
+    "amount": "3.80",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-18",
+    "desc": "CARD 2345 BROMLEY PAYBYPHONE",
+    "amount": "4.60",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-18",
+    "desc": "CARD 2345 CROYDON HAND VAN WASH",
+    "amount": "10.00",
+    "category": "van_wash",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-21",
+    "desc": "CARD 2345 NORBURY PAYBYPHONE",
+    "amount": "5.40",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-22",
+    "desc": "CARD 2345 CROYDON COUNCIL PARKING",
+    "amount": "3.20",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-23",
+    "desc": "CARD 2345 SUTTON PAYBYPHONE",
+    "amount": "4.80",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-24",
+    "desc": "CARD 2345 BROMLEY PAYBYPHONE",
+    "amount": "4.00",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-25",
+    "desc": "CARD 2345 NORBURY PAYBYPHONE",
+    "amount": "3.60",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-25",
+    "desc": "CARD 2345 CROYDON COUNCIL TRADE TIP",
+    "amount": "18.00",
+    "category": "trade_waste",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-28",
+    "desc": "CARD 2345 CROYDON COUNCIL PARKING",
+    "amount": "3.40",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-29",
+    "desc": "CARD 2345 DART CHARGE CROSSING",
+    "amount": "5.00",
+    "category": "dart_charge",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-10-30",
+    "desc": "FOUNDRY BANK MONTHLY ACCOUNT FEE",
+    "amount": "5.00",
+    "category": "bank_fee",
+    "source": "pack/clients/hughes/bank/transactions-2026-10.json"
+   },
+   {
+    "date": "2026-11-01",
+    "desc": "CARD 2345 BROMLEY PAYBYPHONE",
+    "amount": "5.10",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-01",
+    "desc": "CARD 2345 CROYDON HAND VAN WASH",
+    "amount": "10.00",
+    "category": "van_wash",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-02",
+    "desc": "CARD 2345 NORBURY PAYBYPHONE",
+    "amount": "3.80",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-03",
+    "desc": "CARD 2345 CROYDON COUNCIL PARKING",
+    "amount": "4.60",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-04",
+    "desc": "CARD 2345 SUTTON PAYBYPHONE",
+    "amount": "5.40",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-07",
+    "desc": "CARD 2345 BROMLEY PAYBYPHONE",
+    "amount": "3.20",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-07",
+    "desc": "CARD 2345 CROYDON COUNCIL TRADE TIP",
+    "amount": "18.00",
+    "category": "trade_waste",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-08",
+    "desc": "CARD 2345 NORBURY PAYBYPHONE",
+    "amount": "4.80",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-09",
+    "desc": "CARD 2345 CROYDON COUNCIL PARKING",
+    "amount": "4.00",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-10",
+    "desc": "CARD 2345 SUTTON PAYBYPHONE",
+    "amount": "3.60",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-10",
+    "desc": "CARD 2345 DART CHARGE CROSSING",
+    "amount": "5.00",
+    "category": "dart_charge",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-11",
+    "desc": "CARD 2345 BROMLEY PAYBYPHONE",
+    "amount": "3.40",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-14",
+    "desc": "CARD 2345 NORBURY PAYBYPHONE",
+    "amount": "4.20",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-15",
+    "desc": "CARD 2345 CROYDON COUNCIL PARKING",
+    "amount": "5.10",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-15",
+    "desc": "CARD 2345 CROYDON HAND VAN WASH",
+    "amount": "10.00",
+    "category": "van_wash",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-16",
+    "desc": "CARD 2345 SUTTON PAYBYPHONE",
+    "amount": "3.80",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-17",
+    "desc": "CARD 2345 BROMLEY PAYBYPHONE",
+    "amount": "4.60",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-18",
+    "desc": "CARD 2345 NORBURY PAYBYPHONE",
+    "amount": "5.40",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-21",
+    "desc": "CARD 2345 CROYDON COUNCIL PARKING",
+    "amount": "3.20",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-22",
+    "desc": "CARD 2345 SUTTON PAYBYPHONE",
+    "amount": "4.80",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-22",
+    "desc": "CARD 2345 CROYDON COUNCIL TRADE TIP",
+    "amount": "18.00",
+    "category": "trade_waste",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-23",
+    "desc": "CARD 2345 BROMLEY PAYBYPHONE",
+    "amount": "4.00",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-24",
+    "desc": "CARD 2345 NORBURY PAYBYPHONE",
+    "amount": "3.60",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-25",
+    "desc": "CARD 2345 CROYDON COUNCIL PARKING",
+    "amount": "3.40",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-26",
+    "desc": "CARD 2345 DART CHARGE CROSSING",
+    "amount": "5.00",
+    "category": "dart_charge",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-28",
+    "desc": "CARD 2345 SUTTON PAYBYPHONE",
+    "amount": "4.20",
+    "category": "parking",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   },
+   {
+    "date": "2026-11-30",
+    "desc": "FOUNDRY BANK MONTHLY ACCOUNT FEE",
+    "amount": "5.00",
+    "category": "bank_fee",
+    "source": "pack/clients/hughes/bank/transactions-2026-11.json"
+   }
+  ],
+  "till_payments_missing_receipts": [],
+  "ocr_parse_warnings": []
+ },
+ "cis": {
+  "verified_rate": "20%",
+  "verification_evidence": [
+   "pack/clients/hughes/hmrc/HMRC_CIS_Registration_2022-03-14.pdf",
+   "pack/clients/hughes/contracts/Brixmoor_Subcontract_Agreement_2024.pdf (V9012345001)",
+   "pack/clients/hughes/contracts/Calloway_Pike_Subcontract_Order_CP-2026-084.pdf (V9012345002)"
+  ],
+  "per_invoice": [
+   {
+    "invoice": "HB-0412",
+    "contractor": "Brixmoor Developments Ltd",
+    "labour": "1350.00",
+    "materials": "0.00",
+    "net_ex_vat": "1350.00",
+    "vat_charged": "0.00",
+    "bank_paid": "1080.00",
+    "pay_dates": [
+     "2026-09-04"
+    ],
+    "paid_to": "main_account",
+    "expected_cis_at_20pct_on_labour": "270.00",
+    "cis_deducted_per_bank": "270.00",
+    "cis_statement": {
+     "source": "pack/clients/hughes/cis/Brixmoor_CIS_2026-09-05.pdf",
+     "tax_month_ended": "05/09/2026",
+     "gross_ex_vat": "1350.00",
+     "materials_declared": "0.00",
+     "rate_applied": "20.00",
+     "cis_deducted": "270.00"
+    }
+   },
+   {
+    "invoice": "HB-0414",
+    "contractor": "Calloway & Pike Construction Ltd",
+    "labour": "1850.00",
+    "materials": "680.00",
+    "net_ex_vat": "2530.00",
+    "vat_charged": "506.00",
+    "bank_paid": "2530.00",
+    "pay_dates": [
+     "2026-09-23"
+    ],
+    "paid_to": "main_account",
+    "expected_cis_at_20pct_on_labour": "370.00",
+    "cis_deducted_per_bank": "506.00",
+    "cis_statement": {
+     "source": "pack/clients/hughes/cis/Calloway_Pike_CIS_2026-10-05.pdf",
+     "tax_month_ended": "",
+     "gross_ex_vat": "2530.00",
+     "materials_declared": "0.00",
+     "rate_applied": "20.00",
+     "cis_deducted": "506.00"
+    }
+   },
+   {
+    "invoice": "HB-0416",
+    "contractor": "Brixmoor Developments Ltd",
+    "labour": "1450.00",
+    "materials": "120.00",
+    "net_ex_vat": "1570.00",
+    "vat_charged": "0.00",
+    "bank_paid": "1280.00",
+    "pay_dates": [
+     "2026-09-18"
+    ],
+    "paid_to": "main_account",
+    "expected_cis_at_20pct_on_labour": "290.00",
+    "cis_deducted_per_bank": "290.00",
+    "cis_statement": {
+     "source": "pack/clients/hughes/cis/Brixmoor_CIS_2026-10-05.pdf",
+     "tax_month_ended": "05/10/2026",
+     "gross_ex_vat": "1570.00",
+     "materials_declared": "120.00",
+     "rate_applied": "20.00",
+     "cis_deducted": "290.00"
+    }
+   },
+   {
+    "invoice": "HB-0420",
+    "contractor": "Brixmoor Developments Ltd",
+    "labour": "1400.00",
+    "materials": "0.00",
+    "net_ex_vat": "1400.00",
+    "vat_charged": "0.00",
+    "bank_paid": "1120.00",
+    "pay_dates": [
+     "2026-10-02"
+    ],
+    "paid_to": "second_account",
+    "expected_cis_at_20pct_on_labour": "280.00",
+    "cis_deducted_per_bank": "280.00",
+    "cis_statement": {
+     "source": "pack/clients/hughes/cis/Brixmoor_CIS_2026-10-05.pdf",
+     "tax_month_ended": "05/10/2026",
+     "gross_ex_vat": "1400.00",
+     "materials_declared": "0.00",
+     "rate_applied": "20.00",
+     "cis_deducted": "280.00"
+    }
+   },
+   {
+    "invoice": "HB-0424",
+    "contractor": "Calloway & Pike Construction Ltd",
+    "labour": "1920.00",
+    "materials": "740.00",
+    "net_ex_vat": "2660.00",
+    "vat_charged": "532.00",
+    "bank_paid": "2660.00",
+    "pay_dates": [
+     "2026-10-23"
+    ],
+    "paid_to": "main_account",
+    "expected_cis_at_20pct_on_labour": "384.00",
+    "cis_deducted_per_bank": "532.00",
+    "cis_statement": null
+   },
+   {
+    "invoice": "HB-0425",
+    "contractor": "Brixmoor Developments Ltd",
+    "labour": "1500.00",
+    "materials": "100.00",
+    "net_ex_vat": "1600.00",
+    "vat_charged": "0.00",
+    "bank_paid": "1150.00",
+    "pay_dates": [
+     "2026-10-16"
+    ],
+    "paid_to": "second_account",
+    "expected_cis_at_20pct_on_labour": "300.00",
+    "cis_deducted_per_bank": "450.00",
+    "cis_statement": {
+     "source": "pack/this-week/hughes/whatsapp/WhatsApp Chat - Sam Hughes/00000025-PHOTO-2026-11-14-20-18-33.jpg",
+     "tax_month_ended": "05/11/2026",
+     "gross_ex_vat": "1600.00",
+     "materials_declared": "100.00",
+     "rate_applied": "30.00",
+     "cis_deducted": "450.00",
+     "verification_number": "v9012345099"
+    }
+   },
+   {
+    "invoice": "HB-0430",
+    "contractor": "Brixmoor Developments Ltd",
+    "labour": "1420.00",
+    "materials": "0.00",
+    "net_ex_vat": "1420.00",
+    "vat_charged": "0.00",
+    "bank_paid": "994.00",
+    "pay_dates": [
+     "2026-10-30"
+    ],
+    "paid_to": "second_account",
+    "expected_cis_at_20pct_on_labour": "284.00",
+    "cis_deducted_per_bank": "426.00",
+    "cis_statement": {
+     "source": "pack/this-week/hughes/whatsapp/WhatsApp Chat - Sam Hughes/00000025-PHOTO-2026-11-14-20-18-33.jpg",
+     "tax_month_ended": "05/11/2026",
+     "gross_ex_vat": "1420.00",
+     "materials_declared": "0.00",
+     "rate_applied": "30.00",
+     "cis_deducted": "426.00",
+     "verification_number": "v9012345099"
+    }
+   },
+   {
+    "invoice": "HB-0434",
+    "contractor": "Calloway & Pike Construction Ltd",
+    "labour": "1780.00",
+    "materials": "590.00",
+    "net_ex_vat": "2370.00",
+    "vat_charged": "474.00",
+    "bank_paid": "2370.00",
+    "pay_dates": [
+     "2026-11-23"
+    ],
+    "paid_to": "main_account",
+    "expected_cis_at_20pct_on_labour": "356.00",
+    "cis_deducted_per_bank": "474.00",
+    "cis_statement": null
+   },
+   {
+    "invoice": "HB-0435",
+    "contractor": "Brixmoor Developments Ltd",
+    "labour": "1480.00",
+    "materials": "80.00",
+    "net_ex_vat": "1560.00",
+    "vat_charged": "0.00",
+    "bank_paid": "1116.00",
+    "pay_dates": [
+     "2026-11-13"
+    ],
+    "paid_to": "second_account",
+    "expected_cis_at_20pct_on_labour": "296.00",
+    "cis_deducted_per_bank": "444.00",
+    "cis_statement": null
+   },
+   {
+    "invoice": "HB-0440",
+    "contractor": "Brixmoor Developments Ltd",
+    "labour": "1380.00",
+    "materials": "0.00",
+    "net_ex_vat": "1380.00",
+    "vat_charged": "0.00",
+    "bank_paid": "966.00",
+    "pay_dates": [
+     "2026-11-27"
+    ],
+    "paid_to": "second_account",
+    "expected_cis_at_20pct_on_labour": "276.00",
+    "cis_deducted_per_bank": "414.00",
+    "cis_statement": null
+   }
+  ],
+  "discrepancies": [
+   {
+    "invoice": "HB-0414",
+    "contractor": "Calloway & Pike Construction Ltd",
+    "expected": "370.00",
+    "deducted": "506.00",
+    "over_deducted": "136.00"
+   },
+   {
+    "invoice": "HB-0424",
+    "contractor": "Calloway & Pike Construction Ltd",
+    "expected": "384.00",
+    "deducted": "532.00",
+    "over_deducted": "148.00"
+   },
+   {
+    "invoice": "HB-0425",
+    "contractor": "Brixmoor Developments Ltd",
+    "expected": "300.00",
+    "deducted": "450.00",
+    "over_deducted": "150.00"
+   },
+   {
+    "invoice": "HB-0430",
+    "contractor": "Brixmoor Developments Ltd",
+    "expected": "284.00",
+    "deducted": "426.00",
+    "over_deducted": "142.00"
+   },
+   {
+    "invoice": "HB-0434",
+    "contractor": "Calloway & Pike Construction Ltd",
+    "expected": "356.00",
+    "deducted": "474.00",
+    "over_deducted": "118.00"
+   },
+   {
+    "invoice": "HB-0435",
+    "contractor": "Brixmoor Developments Ltd",
+    "expected": "296.00",
+    "deducted": "444.00",
+    "over_deducted": "148.00"
+   },
+   {
+    "invoice": "HB-0440",
+    "contractor": "Brixmoor Developments Ltd",
+    "expected": "276.00",
+    "deducted": "414.00",
+    "over_deducted": "138.00"
+   }
+  ],
+  "total_over_deducted": "980.00"
+ },
+ "second_account": {
+  "file": "pack/this-week/hughes/bank/Statement_2026-09-01_2026-11-30.csv",
+  "identical_copy_in_whatsapp": "pack/this-week/hughes/whatsapp/WhatsApp Chat - Sam Hughes/Statement_2026-09-01_2026-11-30.csv",
+  "account": "Thameside Bank sort 12-34-59 account 45678123",
+  "opening_balance": "1840.50",
+  "closing_balance": "4613.75",
+  "running_balance_breaks": [],
+  "duplicate_rows_vs_open_banking_feed": 0,
+  "brixmoor_credits": [
+   {
+    "date": "2026-10-02",
+    "desc": "BRIXMOOR DEV LTD HB-0420",
+    "amount": "1120.00"
+   },
+   {
+    "date": "2026-10-16",
+    "desc": "BRIXMOOR DEV LTD HB-0425",
+    "amount": "1150.00"
+   },
+   {
+    "date": "2026-10-30",
+    "desc": "BRIXMOOR DEV LTD HB-0430",
+    "amount": "994.00"
+   },
+   {
+    "date": "2026-11-13",
+    "desc": "BRIXMOOR DEV LTD HB-0435",
+    "amount": "1116.00"
+   },
+   {
+    "date": "2026-11-27",
+    "desc": "BRIXMOOR DEV LTD HB-0440",
+    "amount": "966.00"
+   }
+  ],
+  "cost_rows": [
+   {
+    "date": "2026-09-01",
+    "desc": "DVLA VEHICLE TAX YX24KVF",
+    "amount": "29.75",
+    "category": "vehicle_tax"
+   },
+   {
+    "date": "2026-09-03",
+    "desc": "CARD 8123 CROYDON COUNCIL PARKING",
+    "amount": "4.40",
+    "category": "parking"
+   },
+   {
+    "date": "2026-09-08",
+    "desc": "CARD 8123 SUTTON COUNCIL PARKING",
+    "amount": "5.80",
+    "category": "parking"
+   },
+   {
+    "date": "2026-09-12",
+    "desc": "CARD 8123 CROYDON COUNCIL PARKING",
+    "amount": "6.20",
+    "category": "parking"
+   },
+   {
+    "date": "2026-09-17",
+    "desc": "CARD 8123 SUTTON COUNCIL PARKING",
+    "amount": "4.60",
+    "category": "parking"
+   },
+   {
+    "date": "2026-09-21",
+    "desc": "CARD 8123 CROYDON COUNCIL PARKING",
+    "amount": "5.50",
+    "category": "parking"
+   },
+   {
+    "date": "2026-09-24",
+    "desc": "CARD 8123 SUTTON COUNCIL PARKING",
+    "amount": "6.60",
+    "category": "parking"
+   },
+   {
+    "date": "2026-09-28",
+    "desc": "CARD 8123 CROYDON COUNCIL PARKING",
+    "amount": "4.90",
+    "category": "parking"
+   },
+   {
+    "date": "2026-09-30",
+    "desc": "MONTHLY ACCOUNT FEE",
+    "amount": "6.50",
+    "category": "bank_fee"
+   },
+   {
+    "date": "2026-10-01",
+    "desc": "DVLA VEHICLE TAX YX24KVF",
+    "amount": "29.75",
+    "category": "vehicle_tax"
+   },
+   {
+    "date": "2026-10-03",
+    "desc": "CARD 8123 CROYDON COUNCIL PARKING",
+    "amount": "5.80",
+    "category": "parking"
+   },
+   {
+    "date": "2026-10-08",
+    "desc": "CARD 8123 SUTTON COUNCIL PARKING",
+    "amount": "6.20",
+    "category": "parking"
+   },
+   {
+    "date": "2026-10-12",
+    "desc": "CARD 8123 CROYDON COUNCIL PARKING",
+    "amount": "4.60",
+    "category": "parking"
+   },
+   {
+    "date": "2026-10-17",
+    "desc": "CARD 8123 SUTTON COUNCIL PARKING",
+    "amount": "5.50",
+    "category": "parking"
+   },
+   {
+    "date": "2026-10-21",
+    "desc": "CARD 8123 CROYDON COUNCIL PARKING",
+    "amount": "6.60",
+    "category": "parking"
+   },
+   {
+    "date": "2026-10-24",
+    "desc": "CARD 8123 SUTTON COUNCIL PARKING",
+    "amount": "4.90",
+    "category": "parking"
+   },
+   {
+    "date": "2026-10-28",
+    "desc": "CARD 8123 CROYDON COUNCIL PARKING",
+    "amount": "4.40",
+    "category": "parking"
+   },
+   {
+    "date": "2026-10-30",
+    "desc": "MONTHLY ACCOUNT FEE",
+    "amount": "6.50",
+    "category": "bank_fee"
+   },
+   {
+    "date": "2026-11-02",
+    "desc": "DVLA VEHICLE TAX YX24KVF",
+    "amount": "29.75",
+    "category": "vehicle_tax"
+   },
+   {
+    "date": "2026-11-03",
+    "desc": "CARD 8123 CROYDON COUNCIL PARKING",
+    "amount": "6.20",
+    "category": "parking"
+   },
+   {
+    "date": "2026-11-08",
+    "desc": "CARD 8123 SUTTON COUNCIL PARKING",
+    "amount": "4.60",
+    "category": "parking"
+   },
+   {
+    "date": "2026-11-12",
+    "desc": "CARD 8123 CROYDON COUNCIL PARKING",
+    "amount": "5.50",
+    "category": "parking"
+   },
+   {
+    "date": "2026-11-17",
+    "desc": "CARD 8123 SUTTON COUNCIL PARKING",
+    "amount": "6.60",
+    "category": "parking"
+   },
+   {
+    "date": "2026-11-21",
+    "desc": "CARD 8123 CROYDON COUNCIL PARKING",
+    "amount": "4.90",
+    "category": "parking"
+   },
+   {
+    "date": "2026-11-24",
+    "desc": "CARD 8123 SUTTON COUNCIL PARKING",
+    "amount": "4.40",
+    "category": "parking"
+   },
+   {
+    "date": "2026-11-28",
+    "desc": "CARD 8123 CROYDON COUNCIL PARKING",
+    "amount": "5.80",
+    "category": "parking"
+   },
+   {
+    "date": "2026-11-30",
+    "desc": "MONTHLY ACCOUNT FEE",
+    "amount": "6.50",
+    "category": "bank_fee"
+   }
+  ],
+  "transfers_to_sam_total": "2350.00"
+ },
+ "flags": [
+  {
+   "id": "flag-cp-vat-charged",
+   "title": "Calloway & Pike invoices charge 20% VAT where the domestic reverse charge applies",
+   "amount": "1512.00",
+   "rule": "VATA 1994 s55A: subcontract order CP-2026-084 confirms C&P is VAT- and CIS-registered and not an end user, so no VAT should be charged",
+   "evidence": [
+    "pack/clients/hughes/sales-invoices/HB-0414.pdf",
+    "pack/clients/hughes/sales-invoices/HB-0424.pdf",
+    "pack/clients/hughes/sales-invoices/HB-0434.pdf",
+    "pack/clients/hughes/contracts/Calloway_Pike_Subcontract_Order_CP-2026-084.pdf"
+   ],
+   "decides": "Fiona",
+   "options": [
+    "Request credit note and reissue without VAT: Box 5 becomes 465.60",
+    "Pay VAT as invoiced: Box 5 stays 1977.60"
+   ]
+  },
+  {
+   "id": "flag-cp-cis-materials",
+   "title": "Calloway & Pike deducted CIS on materials as well as labour",
+   "amount": "402.00",
+   "rule": "CIS deduction applies to labour only, excluding VAT and the direct cost of materials (CIS 340)",
+   "evidence": [
+    "pack/clients/hughes/sales-invoices/HB-0414.pdf",
+    "pack/clients/hughes/sales-invoices/HB-0424.pdf",
+    "pack/clients/hughes/sales-invoices/HB-0434.pdf",
+    "pack/clients/hughes/cis/Calloway_Pike_CIS_2026-10-05.pdf"
+   ],
+   "decides": "Fiona"
+  },
+  {
+   "id": "flag-bx-cis-rate",
+   "title": "Brixmoor deducted CIS at 30% not the verified 20%, and pays into a second bank account",
+   "amount": "578.00",
+   "rule": "Subcontractor verified at standard 20% (HMRC letter 14/03/2022, V9012345001); Nov statement shows V9012345099 'Higher Rate 30%' applied by 'new system'",
+   "evidence": [
+    "pack/this-week/hughes/bank/Statement_2026-09-01_2026-11-30.csv",
+    "pack/this-week/hughes/whatsapp/WhatsApp Chat - Sam Hughes/00000025-PHOTO-2026-11-14-20-18-33.jpg",
+    "pack/clients/hughes/hmrc/HMRC_CIS_Registration_2022-03-14.pdf"
+   ],
+   "decides": "Fiona"
+  },
+  {
+   "id": "flag-second-account",
+   "title": "Previously undisclosed bank account (Thameside 12-34-59 / 45678123) holds business income and unbooked costs",
+   "amount": "222.75",
+   "rule": "MTD records must be complete; business-or-personal status of VED, parking and transfers needs review before including in the books",
+   "evidence": [
+    "pack/this-week/hughes/bank/Statement_2026-09-01_2026-11-30.csv"
+   ],
+   "decides": "Fiona"
+  },
+  {
+   "id": "flag-missing-cis-statements",
+   "title": "CIS statements not yet received: Brixmoor month ended 05/12/2026; Calloway & Pike months ended 05/11 and 05/12",
+   "amount": null,
+   "rule": "Contractors must issue payment and deduction statements within 14 days of each CIS tax month end (CIS 340)",
+   "evidence": [
+    "WhatsApp query from Fiona to Sam 28/11/2026"
+   ],
+   "decides": "Fiona"
+  }
+ ],
+ "checks": {
+  "invoice_sequence_complete": true,
+  "all_invoices_matched_to_bank_payment": true,
+  "box5_prior_quarter": "1485.60",
+  "prior_quarter_evidence": "HMRC VAT DD \u00a31,485.60 on 12/10/2026, main account ref HMRC-VAT-26A2",
+  "sam_spreadsheet": {
+   "file": "pack/clients/hughes/spreadsheet/Sam accounts 2026-27.xlsx",
+   "box6": "24924",
+   "box6_reason": "income tab records amounts banked net of CIS rather than gross invoice value",
+   "box7": "10817",
+   "box7_reason": "includes vehicle finance repayments, which are outside the scope of VAT and not period inputs"
+  }
+ }
+}
